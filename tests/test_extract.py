@@ -43,7 +43,7 @@ def test_ac1_quote_not_in_source_marked():
                      "quote": "乙方：蓝湾商务服务（虚构）股份有限公司", "confidence_self": 0.95, "not_found": False}],
         "contract_name": [],
     })])
-    res = extract_group(SAMPLE, STRUCTURE, "subject", llm, store)
+    res = extract_group(SAMPLE, STRUCTURE, "subject", llm, store, model="doc-llm-mock")
     pa = res.fields["party_a"]
     assert pa.quote_not_found is True
     assert pa.value is None
@@ -58,7 +58,7 @@ def test_ac2_three_bad_json_marks_llm_failed():
     """AC2：mock 连续 3 次返回非法 JSON -> 整组 llm_failed。"""
     store = CallLogStore()
     llm = MockLLM([None])  # None 之后永远返回不可解析文本
-    res = extract_group(SAMPLE, STRUCTURE, "term", llm, store)
+    res = extract_group(SAMPLE, STRUCTURE, "term", llm, store, model="doc-llm-mock")
     assert res.llm_failed is True
     for f in res.fields.values():
         assert f.llm_failed is True
@@ -73,7 +73,7 @@ def test_ac2b_retry_then_success():
                             "confidence_self": 0.9, "not_found": False}],
         "expiry_date": [], "term_desc": [],
     })])
-    res = extract_group(SAMPLE, STRUCTURE, "term", llm, store)
+    res = extract_group(SAMPLE, STRUCTURE, "term", llm, store, model="doc-llm-mock")
     assert res.llm_failed is False
     assert res.fields["effective_date"].value == "2026-01-01"
 
@@ -119,7 +119,7 @@ def test_ac4_call_log_records_version_and_model():
 def test_ac4b_all_groups_logged():
     store = CallLogStore()
     llm = MockLLM([MockLLM.ok({})])
-    extract_all(SAMPLE, STRUCTURE, llm, store)
+    extract_all(SAMPLE, STRUCTURE, llm, store, model="doc-llm-mock")
     assert store.count() == len(FIELD_GROUPS) == 5
     for g in FIELD_GROUPS:
         assert store.calls_for_group(g)[0]["prompt_version"] == "1.1"
@@ -150,7 +150,7 @@ def test_merge_picks_highest_confidence_backcheckable():
         ],
         "service_scope": [],
     })])
-    res = extract_group(SAMPLE, STRUCTURE, "rights", llm, store)
+    res = extract_group(SAMPLE, STRUCTURE, "rights", llm, store, model="doc-llm-mock")
     mr = res.fields["member_rights"]
     assert mr.value == "共享办公工位、会议室预约、产业对接活动"
     assert mr.confidence_self == 0.80
@@ -164,7 +164,7 @@ def test_amounts_parsed_by_program_not_llm():
 def test_review_queue_all_rows_flagged():
     store = CallLogStore()
     llm = MockLLM([MockLLM.ok({})])
-    results = extract_all(SAMPLE, STRUCTURE, llm, store)
+    results = extract_all(SAMPLE, STRUCTURE, llm, store, model="doc-llm-mock")
     rows = build_review_queue(results)
     assert rows and all(r["needs_human_review"] for r in rows)
 
@@ -230,7 +230,7 @@ def test_multichunk_extract_merges_across_chunks():
     empty_resp = MockLLM.ok({})
     store = CallLogStore()
     llm = MockLLM([empty_resp, ok_resp, empty_resp])   # 中间块才含目标字段
-    res = extract_group(long_text, STRUCTURE, "amount_payment", llm, store)
+    res = extract_group(long_text, STRUCTURE, "amount_payment", llm, store, model="doc-llm-mock")
     assert res.llm_failed is False
     assert res.fields["total_amount_quote"].value == "¥120000 元"
     assert res.fields["total_amount_quote"].confidence_self == 0.97
@@ -258,7 +258,7 @@ def test_multichunk_failed_chunk_fields_marked_llm_failed():
     })
     store = CallLogStore()
     llm = MockLLM(["bad json", "bad json", "bad json", ok_resp])  # 块1 3 连败，块2 成功
-    res = extract_group(long_text, STRUCTURE, "amount_payment", llm, store)
+    res = extract_group(long_text, STRUCTURE, "amount_payment", llm, store, model="doc-llm-mock")
     assert res.llm_failed is False                       # 有成功块 -> 整组不判失败
     assert res.fields["total_amount_quote"].value == "¥120000 元"
     assert res.fields["total_amount_quote"].llm_failed is False

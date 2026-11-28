@@ -83,7 +83,7 @@ def test_extract_group_retries_schema_invalid_then_llm_failed():
     bad = json.dumps({"fields": {"effective_date": [_item(not_found=...)]}},
                      ensure_ascii=False)
     llm = MockLLM([bad])
-    res = extract_group("任意原文", STRUCTURE, "term", llm, store)
+    res = extract_group("任意原文", STRUCTURE, "term", llm, store, model="doc-llm-mock")
     assert res.llm_failed is True
     assert len(llm.calls) == 3            # 1 + 2 次重试
     assert len(store.calls_for_group("term")) == 3
@@ -97,7 +97,7 @@ def test_extract_group_second_attempt_valid_succeeds():
     good = json.dumps({"fields": {"effective_date": [_item()]}}, ensure_ascii=False)
     llm = MockLLM([bad, good])
     res = extract_group("本合同自 2026 年 1 月 1 日起生效，至 2026 年 12 月 31 日到期。"*5,
-                        STRUCTURE, "term", llm, store)
+                        STRUCTURE, "term", llm, store, model="doc-llm-mock")
     assert res.llm_failed is False
     assert res.fields["effective_date"].value == "2026-01-01"
     assert len(llm.calls) == 2

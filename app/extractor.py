@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -177,7 +178,11 @@ def extract_group(
     """
     if field_group not in FIELD_GROUPS:
         raise KeyError(f"unknown field_group: {field_group}")
-    model = model or "doc-llm-mock"
+    # 模型名不设字面量默认：必须显式传入或由 DOC_LLM_MODEL 环境变量提供，
+    # 防止环境漏配置时静默落到错误模型（安全底线）。
+    model = model or os.environ.get("DOC_LLM_MODEL")
+    if not model:
+        raise ValueError("model 未显式传入且环境变量 DOC_LLM_MODEL 未设置")
     group_fields = FIELD_GROUPS[field_group]["fields"]
 
     result = GroupResult(group=field_group)
