@@ -101,3 +101,25 @@ def test_extract_group_second_attempt_valid_succeeds():
     assert res.llm_failed is False
     assert res.fields["effective_date"].value == "2026-01-01"
     assert len(llm.calls) == 2
+
+
+def test_not_found_implies_value_null():
+    """条件规则（draft 2020-12 if/then 子集）：not_found=true 时 value/quote 必须为 null。"""
+    s = load_schema()
+    bad = _item(not_found=True)  # value/quote 为非 null 字符串 -> 违规
+    assert is_valid({"fields": {"t": [bad]}}, s) is False
+    good = _item(not_found=True, value=None, quote=None, confidence_self=0.5)
+    assert is_valid({"fields": {"t": [good]}}, s) is True
+    assert is_valid({"fields": {"t": [_item()]}}, s) is True  # not_found=false 正常路径
+
+
+def test_parse_model_json_handles_nested_braces():
+    """raw_decode 容错：嵌套大括号/含 } 的字符串值不再被非贪婪正则截断。"""
+    from app.extractor import _parse_model_json
+    raw = ('前缀噪声 {"fields": {"effective_date": {"value": "含}符", "not_found": false}},'
+           ' "tail": 1} 后缀噪声')
+    obj = _parse_model_json(raw)
+    assert isinstance(obj, dict)
+    assert obj["fields"]["effective_date"]["value"] == "含}符"
+    assert _parse_model_json("没有大括号的文本") is None
+    assert _parse_model_json(None) is None

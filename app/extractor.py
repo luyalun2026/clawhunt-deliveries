@@ -107,15 +107,16 @@ def _parse_model_json(raw: str) -> Optional[Dict]:
         obj = json.loads(raw)
         return obj if isinstance(obj, dict) else None
     except Exception:
-        # 容错：抓取首个 {...} JSON 对象
-        m = re.search(r"\{.*?\}", raw or "", re.S)  # 非贪婪，避免跨整个响应
-        if m:
-            try:
-                obj = json.loads(m.group(0))
-                return obj if isinstance(obj, dict) else None
-            except Exception:
-                return None
-        return None
+        # 容错：从首个 { 起用 raw_decode 解析首个完整 JSON 值（正确处理嵌套大括号，
+        # 避免正则非贪婪匹配在嵌套/含 } 的字符串值上截断）。
+        i = (raw or "").find("{")
+        if i < 0:
+            return None
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(raw[i:])
+            return obj if isinstance(obj, dict) else None
+        except Exception:
+            return None
 
 
 def _normalize_for_schema(parsed: Dict) -> Optional[Dict]:

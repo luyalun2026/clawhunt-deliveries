@@ -46,6 +46,8 @@ def validate(obj: Any, schema: Optional[Dict] = None, path: str = "$") -> List[s
     t = schema.get("type")
     if t and not _type_ok(obj, t):
         return [f"{path}: 类型应为 {t}"]
+    if "const" in schema and obj != schema["const"]:
+        errs.append(f"{path}: 应恒等于 {schema['const']}")
     if isinstance(obj, dict):
         for k in schema.get("required", []):
             if k not in obj:
@@ -69,6 +71,9 @@ def validate(obj: Any, schema: Optional[Dict] = None, path: str = "$") -> List[s
             errs.append(f"{path}: 长度 {len(obj)} < minLength {schema['minLength']}")
         if "maxLength" in schema and len(obj) > schema["maxLength"]:
             errs.append(f"{path}: 长度 {len(obj)} > maxLength {schema['maxLength']}")
+    # draft 2020-12 条件子集：if 命中（对 obj 校验 if 零违规）则追加校验 then
+    if "if" in schema and not validate(obj, schema["if"], path):
+        errs += validate(obj, schema.get("then", {}), path)
     if isinstance(obj, (int, float)) and not isinstance(obj, bool):
         if "minimum" in schema and obj < schema["minimum"]:
             errs.append(f"{path}: {obj} < minimum {schema['minimum']}")
