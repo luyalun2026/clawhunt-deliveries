@@ -1,63 +1,64 @@
-"""调用日志存储：每次调用记录 prompt_version 与模型名，可查询。
+"""调用日志存储（llm_call_log）：统一走 SQLAlchemy 2。
 
-生产为 PostgreSQL（表 llm_call_log），此处提供同接口 SQLite/内存实现，
-字段对接点在 README 注明。
+生产为 PostgreSQL 16（连接串取 IP_DB_URL 环境变量，如 postgresql+psycopg2://...）；
+未配置时用内存 SQLite 同构方言跑测试，字段与 app/models.LlmCallLog 一一对应，
+切换只换连接串，不改任何调用代码。
 """
 from __future__ import annotations
-import sqlite3
+
+import os
 import threading
 from typing import List, Optional
 
+from sqlalchemy import create_engine, func, select, update
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import StaticPool
+
+from app.models import Base, LlmCallLog
+
 
 class CallLogStore:
-    def __init__(self, path: Optional[str] = None):
+    """生产连 PostgreSQL 16（IP_DB_URL）；缺省内存 SQLite 供测试与单机使用。"""
+
+    def __init__(self, db_url: Optional[str] = None):
         self._lock = threading.Lock()
         self._last_id: Optional[int] = None
-        if path:
-            self.conn = sqlite3.connect(path, check_same_thread=False)
-        else:
-            self.conn = sqlite3.connect(":memory:", check_same_thread=False)
-        self.conn.execute(
-            """CREATE TABLE IF NOT EXISTS llm_call_log (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                field_group TEXT NOT NULL,
-                prompt_version TEXT NOT NULL,
-                model TEXT NOT NULL,
-                attempt INTEGER NOT NULL,
-                parse_ok INTEGER NOT NULL DEFAULT 0,
-                created_at TEXT DEFAULT (datetime('now'))
-            )"""
-        )
-        self.conn.commit()
+        url = db_url or os.environ.get("IP_DB_URL") or "sqlite://"
+        kwargs = {"poolclass": StaticPool} if url.startswith("sqlite") else {}
+        self.engine = create_engine(url, future=True, **kwargs)
+        Base.metadata.create_all(self.engine)
 
-    def record(self, field_group: str, prompt_version: str, model: str, attempt: int, ok: bool = False) -> int:
-        with self._lock:
-            cur = self.conn.execute(
-                "INSERT INTO llm_call_log (field_group, prompt_version, model, attempt, parse_ok) VALUES (?,?,?,?,?)",
-                (field_group, prompt_version, model, attempt, 1 if ok else 0),
-            )
-            self.conn.commit()
-            self._last_id = cur.lastrowid
-            return self._last_id
+    def record(self, field_group: str, prompt_version: str, model: str,
+               attempt: int, ok: bool = False) -> int:
+        with self._lock, Session(self.engine, future=True, expire_on_commit=False) as s:
+            row = LlmCallLog(field_group=field_group, prompt_version=prompt_version,
+                             model=model, attempt=attempt, parse_ok=bool(ok))
+            s.add(row)
+            s.commit()
+            self._last_id = row.id
+            return row.id
 
     def mark_last_ok(self) -> None:
         if self._last_id is None:
             return
-        with self._lock:
-            self.conn.execute("UPDATE llm_call_log SET parse_ok=1 WHERE id=?", (self._last_id,))
-            self.conn.commit()
+        with self._lock, Session(self.engine, future=True) as s:
+            s.execute(update(LlmCallLog)
+                      .where(LlmCallLog.id == self._last_id)
+                      .values(parse_ok=True))
+            s.commit()
 
     def calls_for_group(self, field_group: str) -> List[dict]:
-        rows = self.conn.execute(
-            "SELECT id, field_group, prompt_version, model, attempt, parse_ok, created_at "
-            "FROM llm_call_log WHERE field_group=? ORDER BY id", (field_group,)
-        ).fetchall()
-        cols = ["id", "field_group", "prompt_version", "model", "attempt", "parse_ok", "created_at"]
-        return [dict(zip(cols, r)) for r in rows]
+        with Session(self.engine, future=True) as s:
+            rows = s.execute(
+                select(LlmCallLog)
+                .where(LlmCallLog.field_group == field_group)
+                .order_by(LlmCallLog.id)
+            ).scalars().all()
+            return [r.public() for r in rows]
 
     def count(self) -> int:
-        return self.conn.execute("SELECT COUNT(*) FROM llm_call_log").fetchone()[0]
+        with Session(self.engine, future=True) as s:
+            return s.execute(select(func.count()).select_from(LlmCallLog)).scalar_one()
 
     def close(self) -> None:
-        with self._lock:
-            self.conn.close()
+        self.engine.dispose()
