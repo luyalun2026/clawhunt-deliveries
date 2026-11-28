@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-11-28T07:14:22",
+ "generated_at": "2026-11-29T05:43:56",
  "pytest": {
-  "summary": "17 passed in 1.91s",
+  "summary": "17 passed in 2.18s",
   "passed": 17,
   "returncode": 0
  },
  "report": {
   "path": "outputs/report.html",
-  "bytes": 7993,
+  "bytes": 7976,
   "external_refs": 0,
-  "sha256": "569bc15f00a24266cd4c36f3fa5f6c7a77dc3f8acb96e8a59b3952da26b3e9dc"
+  "sha256": "82a269236817d9fc97520c75c118569a44e1afa4e694bd3bc73bed94d441c91e"
  },
  "verdict": "PASS",
  "checks": {
@@ -18,71 +18,71 @@
  },
  "run": {
   "source": "locust-csv",
-  "requests": 8872,
-  "failed": 31,
-  "error_rate": 0.0035,
+  "requests": 8563,
+  "failed": 28,
+  "error_rate": 0.0033,
   "endpoints": {
    "GET /api/members": {
-    "count": 3806,
+    "count": 3657,
     "failed": 0,
     "p50": 7.0,
-    "p95": 9.0,
-    "p99": 10.0,
-    "avg": 6.8,
-    "rps": 200.05,
+    "p95": 10.0,
+    "p99": 13.0,
+    "avg": 7.2,
+    "rps": 192.07,
     "error_rate": 0.0
    },
    "GET /api/orders/export": {
-    "count": 1279,
-    "failed": 31,
-    "p50": 41.0,
+    "count": 1267,
+    "failed": 28,
+    "p50": 42.0,
     "p95": 57.0,
-    "p99": 58.0,
-    "avg": 41.4,
-    "rps": 67.23,
-    "error_rate": 0.0242
+    "p99": 60.0,
+    "avg": 41.7,
+    "rps": 66.54,
+    "error_rate": 0.0221
    },
    "GET /api/prospects": {
-    "count": 3787,
+    "count": 3639,
     "failed": 0,
     "p50": 16.0,
-    "p95": 21.0,
-    "p99": 22.0,
-    "avg": 15.6,
-    "rps": 199.05,
+    "p95": 22.0,
+    "p99": 24.0,
+    "avg": 16.0,
+    "rps": 191.12,
     "error_rate": 0.0
    }
   }
  },
  "previous": {
   "GET /api/members": {
-   "count": 1821,
+   "count": 1930,
    "failed": 0,
    "p50": 12.0,
    "p95": 16.0,
-   "p99": 17.0,
-   "avg": 12.1,
-   "rps": 95.57,
+   "p99": 18.0,
+   "avg": 12.0,
+   "rps": 101.32,
    "error_rate": 0.0
   },
   "GET /api/orders/export": {
-   "count": 645,
-   "failed": 14,
-   "p50": 89.0,
+   "count": 648,
+   "failed": 17,
+   "p50": 86.0,
    "p95": 120.0,
    "p99": 120.0,
-   "avg": 87.0,
-   "rps": 33.85,
-   "error_rate": 0.0217
+   "avg": 86.1,
+   "rps": 34.02,
+   "error_rate": 0.0262
   },
   "GET /api/prospects": {
-   "count": 1947,
+   "count": 1913,
    "failed": 0,
-   "p50": 31.0,
-   "p95": 44.0,
+   "p50": 32.0,
+   "p95": 43.0,
    "p99": 45.0,
    "avg": 31.5,
-   "rps": 102.18,
+   "rps": 100.43,
    "error_rate": 0.0
   }
  }

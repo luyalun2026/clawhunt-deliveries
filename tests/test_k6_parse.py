@@ -20,7 +20,7 @@ def test_parse_k6_summary_global_only():
     run = k6.parse_k6_summary(os.path.join(ROOT, "samples", "k6", "summary.json"))
     assert len(run.endpoints) == 1
     ep = run.endpoints[0]
-    assert ep.count == 11158
-    assert abs(ep.p95 - 45.00126) < 1e-4 and abs(ep.p99 - ep.p95) < 1e-9  # v2.x 无 p(99)，按实现回退 p(95)
-    assert abs(run.error_rate - 21 / 11158) < 1e-6
+    assert ep.count == 11242
+    assert abs(ep.p95 - 44.81956) < 1e-4 and abs(ep.p99 - ep.p95) < 1e-9  # v2.x 无 p(99)，按实现回退 p(95)
+    assert abs(run.error_rate - 37 / 11242) < 1e-6
     assert "summary-export" in run.meta["note"]

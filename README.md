@@ -60,6 +60,8 @@ python -m perfreport.cli --k6-summary summary.json -o report.html
 ```bash
 pip install locust                 # Locust 2.47.0
 # k6 v2.4.0 单二进制：https://github.com/grafana/k6/releases
+#   （github.com 直连被墙时，走 api.github.com asset 端点：
+#    curl -H "Accept: application/octet-stream" \n#      https://api.github.com/repos/grafana/k6/releases/assets/739591363 -o k6.zip）
 
 # ① 起被测桩服务（三接口：4ms/12ms/35ms 基线延迟 + 2% 503）
 DELAY_SCALE=1.0 python tools/stub_server.py --port 8901

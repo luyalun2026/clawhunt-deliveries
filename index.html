@@ -8,11 +8,11 @@ th{background:#f1f5f9}td:first-child{text-align:left}code{background:#f3f6f9;pad
 <h1>工单 #2983 · P95 分析报告模板与自动生成</h1>
 <p>验收结论：<span class="ok">PASS</span>
 （9 项检查，0 项超阈）｜pytest 17 passed｜
-报告 7993 字节、外链引用 0 处</p>
+报告 7976 字节、外链引用 0 处</p>
 <h2>本期实测（samples/locust · Locust 2.47.0 真实采集）</h2>
 <table><thead><tr><th>接口</th><th>请求数</th><th>P50</th><th>P95</th><th>P99</th><th>错误率</th><th>上轮 P95</th></tr></thead>
-<tbody><tr><td>GET /api/members</td><td>3806</td><td>7.0</td><td>9.0</td><td>10.0</td><td>0.00%</td><td>16.0</td></tr><tr><td>GET /api/orders/export</td><td>1279</td><td>41.0</td><td>57.0</td><td>58.0</td><td>2.42%</td><td>120.0</td></tr><tr><td>GET /api/prospects</td><td>3787</td><td>16.0</td><td>21.0</td><td>22.0</td><td>0.00%</td><td>44.0</td></tr></tbody></table>
-<p>总请求 8872，失败 31（0.35%）。</p>
+<tbody><tr><td>GET /api/members</td><td>3657</td><td>7.0</td><td>10.0</td><td>13.0</td><td>0.00%</td><td>16.0</td></tr><tr><td>GET /api/orders/export</td><td>1267</td><td>42.0</td><td>57.0</td><td>60.0</td><td>2.21%</td><td>120.0</td></tr><tr><td>GET /api/prospects</td><td>3639</td><td>16.0</td><td>22.0</td><td>24.0</td><td>0.00%</td><td>43.0</td></tr></tbody></table>
+<p>总请求 8563，失败 28（0.33%）。</p>
 <h2>三条验收对照</h2>
 <ul>
 <li>AC1 阈值与上一轮对比：报告第五节「阈值对比（超阈项）」与第六节「与上一轮对比（恶化 &gt; 10%）」，Δ 由 <code>perfreport/thresholds.py</code> 计算。</li>
@@ -25,5 +25,5 @@ cd clawhunt-deliveries
 python -m pytest tests -q          # 期望 17 passed
 python verify.py --skip-load       # 用已有结果重生成报告与 verify.json
 python verify.py                   # 重新压测（8 秒）后再生成</code></pre>
-<p>报告样例：<code>outputs/report.html</code>（7993 字节，sha256 569bc15f00a24266…）</p>
+<p>报告样例：<code>outputs/report.html</code>（7976 字节，sha256 82a269236817d9fc…）</p>
 </body></html>
