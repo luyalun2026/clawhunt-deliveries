@@ -1,41 +1,85 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 工单 #2173 · S5-INTEL-002 情报条目、标签与会员匹配表：模型与迁移
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+四表（intel_items / intel_tags / intel_item_tags / intel_item_matches）+ Pydantic v2 schema + 约束测试 + README 表关系图。测试数据全部虚构。
 
-## 验收标准逐条对应
+## 一、验收标准逐条对照（pytest 实跑）
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 验收标准 | 交付物 | 验证方式 |
+|---|---|---|
+| 1. upgrade / downgrade 可逆，alembic check 零漂移 | migrations/versions/0001+0002 | tests/test_00_alembic_check.py 进程内 `alembic check`；test_ac1_roundtrip_tables 断言四表与 21 个条目列齐全 |
+| 2. source_url 为空串或 NULL 写入失败 | source_url NOT NULL + ck_item_source_url_nonempty | TestAC2SourceUrl：NULL 拒绝 / 空串拒绝 / 合法放行 |
+| 3. summary 超过 150 字写入被拒绝 | ck_item_summary_len（length <= 150） | TestAC3SummaryLength：151 字拒绝 / 150 字放行 |
+| 4. 同一 item 与同一会员企业匹配记录重复被唯一约束拦截 | uq_match_item_company（item_id, member_company_id） | TestAC4MatchUnique：重复写入 IntegrityError |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+## 二、表关系图（mermaid）
 
-## 算法要点
-
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
-
-## 运行
-
-```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+```mermaid
+erDiagram
+    intel_items ||--o{ intel_item_tags : has
+    intel_tags ||--o{ intel_item_tags : labels
+    intel_tags ||--o{ intel_tags : "parent_id 自引用"
+    intel_items ||--o{ intel_item_matches : matches
+    crm_company ||--o{ intel_item_matches : "member_company_id"
+    intel_items {
+        uuid source_id
+        varchar_1000 source_url "NOT NULL 且非空串"
+        jsonb body_sentences "句子序号+字符起止偏移"
+        bigint simhash
+        uuid dup_group_id
+        bool is_primary "首发条目"
+        varchar_20 item_type "4 档"
+        varchar_150 summary "CHECK <=150 字"
+        varchar_30 status "11 档"
+        date deadline
+    }
+    intel_tags {
+        varchar_64 code "唯一"
+        varchar_20 dimension "5 档"
+        uuid parent_id
+        varchar_64 crm_tag_code
+    }
+    intel_item_tags {
+        uuid item_id "FK"
+        uuid tag_id "FK"
+        varchar_10 source "ai/human"
+        confidence "0-1 浮点"
+    }
+    intel_item_matches {
+        uuid item_id "FK"
+        uuid member_company_id "FK→crm_company"
+        smallint score "CHECK 0-100"
+        jsonb matched_tags
+        uuid manager_id
+        varchar_20 status "suggested/confirmed/removed"
+        varchar_300 removed_reason "removed 时必填"
+    }
 ```
 
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
+## 三、约束与语义说明
+
+- source_url：NOT NULL + CHECK 非空串（AC2 实测双向）。
+- summary：CHECK length <= 150（AC3；PG16 端 length 与 SQLite 端语义一致）。
+- 匹配去重：uq_match_item_company 唯一索引（AC4）。
+- status/item_type/dimension/source 枚举一律 varchar + CHECK，便于后续加值。
+- simhash：BigInteger（64 位指纹无损承载，测试含 2^62+12345）。
+- body_sentences / key_conditions / matched_tags：JSONB（PG 原生，SQLite 端 JSON 等价，JSON 往返测试覆盖）。
+- is_primary + dup_group_id：「同组首发」语义由应用层保证（同组至多一条 is_primary=true），
+  不设跨行断言约束以免锁表；索引 ix_item_org_dup_group 支撑组内查询。
+- confidence：0-1 浮点（Float 承载，CHECK BETWEEN 0 AND 1；Pydantic ge=0 le=1 双侧对齐）。
+
+## 四、占位与接线点
+
+- 0001 为占位 stub：crm_company（member_company_id 外键目标）。真实企业表迁移合入后：
+  改 0001 的 down_revision 链接到真实链头、删除占位建表段；0002 的 batch 外键段落保留不动。
+- intel/schemas.py：Pydantic v2 输入/输出 schema 与模型字段一一对应（边界在 schema 层先挡一道）。
+
+## 五、双环境与复现
+
+- 测试默认 SQLite 等价承载，克隆即跑；设 `PG_DSN` 自动切 PostgreSQL 16（JSONB 原生）；PG16 专属 DDL 见 `pg_ddl.sql`。
+
+```bash
+git clone --branch 2173 https://github.com/luyalun2026/clawhunt-deliveries.git
+cd clawhunt-deliveries
+python -m pytest tests -q            # 见 outputs/run-report.md 实测汇总
+python verify.py                     # 重新生成 outputs/
+```
