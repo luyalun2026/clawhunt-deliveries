@@ -1,41 +1,58 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 工单 #2779 · S2-CRM-007 合同表 crm_contract 模型与迁移
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+SQLAlchemy 2 模型（Mapped 写法）+ Alembic 迁移 + 约束测试。本迁移同时为 crm_membership.contract_id 补建外键。测试数据全部虚构。
 
-## 验收标准逐条对应
+## 一、验收标准逐条对照（pytest 实跑）
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 验收标准 | 交付物 | 验证方式 |
+|---|---|---|
+| 1. upgrade / downgrade 往返成功，alembic check 零漂移 | migrations/versions/0001+0002 | tests/test_00_alembic_check.py 进程内 `alembic check`；test_ac1_roundtrip_columns 断言 19 个业务列齐全 |
+| 2. 同 org 未删除合同相同 contract_no 拒绝；软删除后可复用 | uq_contract_org_no（partial unique index, WHERE deleted_at IS NULL） | TestAC2ContractNoPartialUnique：拒绝 / 跨 org 放行 / 软删除释放复用 |
+| 3. status=active 而 esign_status 不为 signed 被 CHECK 拒绝 | ck_contract_active_signed | TestAC3ActiveRequiresSigned：pending 拒绝 / signed 放行 / draft+not_started 放行 |
+| 4. crm_membership.contract_id 外键 upgrade 后存在、downgrade 后移除 | 0002 batch 补建 fk_membership_contract_id | TestAC4MembershipFk：PRAGMA/反射断言 + downgrade 后消失 + 再 upgrade 恢复 |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+## 二、字段表
 
-## 算法要点
+| 字段 | 类型 | 可空 | 默认 | 说明 |
+|---|---|---|---|---|
+| contract_no | varchar(32) | 否 | — | 合同编号；(org_id, contract_no) 未删除部分唯一 |
+| company_id | UUID FK→crm_company.id | 否 | — | 签约企业 |
+| opportunity_id | UUID FK→crm_opportunity.id | 是 | — | 来源商机 |
+| party_a_name / party_a_uscc | varchar(200) / varchar(18) | 是 | — | 甲方快照（签署时快照，企业改名不回写） |
+| party_b_name / party_b_uscc | varchar(200) / varchar(18) | 是 | — | 乙方快照 |
+| amount_fen | bigint | 否 | — | 合同总金额（分），CHECK > 0 |
+| currency | char(3) | 否 | CNY | 固定 CNY（CHECK） |
+| sign_date | date | 是 | — | 签署日期 |
+| start_date / end_date | date | 是 | — | CHECK end >= start（容忍 NULL） |
+| status | varchar(20) | 否 | draft | draft / active / expired / terminated |
+| esign_status | varchar(20) | 否 | not_started | 7 档电子签状态 |
+| esign_flow_id | varchar(64) | 是 | — | CHECK 长度 ≤ 64 |
+| file_key | varchar(255) | 是 | — | 合同文件存储键 |
+| terminated_at | timestamptz | 是 | — | |
+| terminate_reason | varchar(200) | 是 | — | |
+| merged_into_id | UUID FK→crm_contract.id | 是 | — | 自引用 |
 
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
+**索引**：uq_contract_org_no（部分唯一）、ix_contract_org_company、ix_contract_org_status_end、ix_contract_org_esign。
 
-## 运行
+## 三、状态枚举
+
+- ContractStatus：draft / active / expired / terminated
+- EsignStatus：not_started / pending / partially_signed / signed / rejected / expired / revoked
+- 联动规则：status='active' ⇒ esign_status='signed'（CHECK 实施）；快照字段无触发器，改名不回写（测试覆盖）。
+
+## 四、占位与接线点
+
+- 0001 为占位 stub：crm_company / crm_opportunity / crm_membership（最小结构）。真实表迁移合入后：
+  改 0001 的 down_revision 链接到真实链头、删除对应占位建表段；0002 的 batch 外键段落保留不动。
+- crm_membership.contract_id 的外键（fk_membership_contract_id）由本迁移负责补建/移除。
+
+## 五、双环境与复现
+
+- 测试默认 SQLite 等价承载（CHECK / 部分唯一索引 / PRAGMA 外键校验语义一致），克隆即跑；设 `PG_DSN` 自动切 PostgreSQL 16；PG16 专属 DDL 见 `pg_ddl.sql`。
 
 ```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+git clone --branch 2779 https://github.com/luyalun2026/clawhunt-deliveries.git
+cd clawhunt-deliveries
+python -m pytest tests -q            # 见 outputs/run-report.md 实测汇总
+python verify.py                     # 重新生成 outputs/
 ```
-
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
