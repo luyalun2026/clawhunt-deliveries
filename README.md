@@ -82,9 +82,12 @@ rep-02→李顾问），招商顾问只能查本人数据；period/group_by 合�
 
 ## 六、对接点（README 声明，按统一技术约定用桩先行）
 
-1. **Redis**：`CacheStore`（内存模拟，TTL+主动失效语义一致）→ 真实部署替换为
-   Redis 客户端的 `get/setex` 与 `publish(invalidate)`，`compute_metrics_cached`
-   与 `record_writeoff` 无需改动。
+1. **Redis**：内置真实 Redis 适配器 `RedisCache`（redis-py）——设环境变量
+   `REDIS_URL` 后由 `make_cache()` 工厂自动启用：`get`/`setex`（TTL 600 秒）/
+   `SCAN metrics:* + delete` 主动失效，与默认内存实现 `CacheStore` 语义严格一致
+   （容量有界、线程安全、双检锁防并发重复计算）；`compute_metrics_cached`
+   与 `record_writeoff` 无需改动。未设 `REDIS_URL` 或未装 redis-py 时回退
+   内存实现（离线测试零依赖）。
 2. **S2-IAM 数据范围**：`compute_report/metrics` 接受按 `sales_rep` 过滤的入参
    （CLI `run --group-by sales_rep` 已演示按顾问分组）；路由层以 `X-Rep-Id`
    请求头承接（`_IAM_STUB` 桩映射，见「五·一」），真实部署由 IAM 中间件

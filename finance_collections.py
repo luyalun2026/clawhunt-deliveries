@@ -280,10 +280,12 @@ def compute_report(installments, writeoffs, period, group_by="month", rep_scope=
     scoped = _scope_installments(installments, rep_scope=rep_scope)
     c = compute_criteria(scoped, writeoffs, period)
     if group_by == "month":
+        # month 行与指标接口 compute_metrics_cached 同 key 集合（AC3：两接口同一期间数值完全一致）
         rows = [{"month": period, **{k: (float(v) if k == "collection_rate" else v)
                  for k, v in compute_criteria(scoped, writeoffs, period).items()
                  if k in ("receivable", "received", "collection_rate",
-                          "overdue_amount", "overdue_count")}}]
+                          "overdue_amount", "overdue_count",
+                          "deposit_due", "aging_amount", "aging_count")}}]
     else:
         rows = group_by_key(scoped, writeoffs, period, group_by)
     return {
@@ -302,15 +304,21 @@ def compute_report(installments, writeoffs, period, group_by="month", rep_scope=
 
 
 # ---------------------------------------------------------------------------
-# 缓存（Redis 对接点：替换 CacheStore 即可，语义 TTL+写失效一致）
+# 缓存：默认内存实现（离线测试零依赖）；设 REDIS_URL 环境变量即切换真实 Redis
+# （redis-py），两者语义一致：TTL 10 分钟 + 核销主动失效。见 make_cache()。
 # ---------------------------------------------------------------------------
 
+CACHE_MAX_ENTRIES = 256  # 防止唯一签名无限增长（超出按最旧淘汰）
+
+
 class CacheStore:
-    """内存模拟 Redis：get/set(带 TTL)/invalidate_all，线程安全（Lock 保护）。"""
-    def __init__(self):
+    """内存缓存（Redis 语义等价）：get/set(带 TTL)/invalidate_all，
+    线程安全（Lock 保护），容量有界（超限淘汰最旧条目）。"""
+    def __init__(self, max_entries=CACHE_MAX_ENTRIES):
         self._store = {}
         self._now = 0.0  # 可注入时钟，便于测试
         self._lock = threading.Lock()
+        self._max = max_entries
 
     def _tick(self):
         import time
@@ -332,13 +340,66 @@ class CacheStore:
         with self._lock:
             self._tick()
             self._store[key] = (value, self._now)
+            # 容量有界：先清过期，仍超限则按写入时间淘汰最旧
+            if len(self._store) > self._max:
+                expired = [k for k, (v, ts) in self._store.items()
+                           if self._now - ts > CACHE_TTL_SECONDS]
+                for k in expired:
+                    del self._store[k]
+                while len(self._store) > self._max:
+                    oldest = min(self._store, key=lambda k: self._store[k][1])
+                    del self._store[oldest]
 
     def invalidate_all(self):
         with self._lock:
             self._store.clear()
 
 
-_CACHE = CacheStore()
+class RedisCache:
+    """真实 Redis 适配器（redis-py）：语义与 CacheStore 严格一致。
+    get/set(带 TTL)/invalidate_all；invalidate_all 用 SCAN 匹配本应用
+    key 前缀 metrics:* 只删自己的键。设 REDIS_URL 即由 make_cache() 启用。"""
+    PREFIX = "metrics:"
+
+    def __init__(self, url):
+        import redis  # pip install redis
+        self._r = redis.Redis.from_url(url, decode_responses=True)
+
+    def get(self, key):
+        import json as _json
+        raw = self._r.get(self.PREFIX + key)
+        return None if raw is None else _json.loads(raw)
+
+    def set(self, key, value):
+        import json as _json
+        self._r.setex(self.PREFIX + key, CACHE_TTL_SECONDS, _json.dumps(value))
+
+    def invalidate_all(self):
+        cursor, keys = 0, []
+        while True:
+            cursor, batch = self._r.scan(cursor, match=self.PREFIX + "*", count=100)
+            keys.extend(batch)
+            if cursor == 0:
+                break
+        if keys:
+            self._r.delete(*keys)
+
+
+def make_cache():
+    """缓存工厂：REDIS_URL 已设 → RedisCache（真实 Redis，10 分钟 TTL）；
+    否则 → CacheStore（内存等价实现，离线测试零依赖）。"""
+    import os
+    url = os.environ.get("REDIS_URL")
+    if url:
+        try:
+            return RedisCache(url)
+        except ImportError:
+            pass  # 未装 redis-py：退回内存实现（语义一致）
+    return CacheStore()
+
+
+_CACHE = make_cache()
+_compute_lock = threading.Lock()  # compute_metrics_cached 双检锁（消除并发重复计算竞态）
 
 
 def record_writeoff(writeoffs, installment_id, amount, date, writeoff_id=None):
@@ -354,7 +415,9 @@ def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     """指标接口入口：结果缓存 10 分钟，核销后由 record_writeoff 主动失效。
     缓存 key 含 org_id + period + 顾问范围 + 核销签名（笔数:金额和）——
     组织/顾问隔离之外，key 本身随核销内容变化：即使调用方绕过
-    record_writeoff 直接改 writeoffs，缓存也不会返回旧值（双重保险）。"""
+    record_writeoff 直接改 writeoffs，缓存也不会返回旧值（双重保险）。
+    并发安全：双检锁——未命中后在 _compute_lock 内复检再计算写入，
+    同一 key 并发请求只有一次真实计算（消除重复计算竞态）。"""
     _validate_inputs(installments, period, rep_scope)
     scoped = _scope_installments(installments, rep_scope=rep_scope)
     org_id = scoped[0]["org_id"] if scoped else "none"
@@ -363,16 +426,20 @@ def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     cached = _CACHE.get(key)
     if cached is not None:
         return cached, True
-    c = compute_criteria(scoped, writeoffs, period)
-    result = {
-        "period": period,
-        "receivable": c["receivable"], "received": c["received"],
-        "collection_rate": float(c["collection_rate"]),
-        "overdue_amount": c["overdue_amount"], "overdue_count": c["overdue_count"],
-        "deposit_due": c["deposit_due"],
-        "aging_amount": c["aging_amount"], "aging_count": c["aging_count"],
-    }
-    _CACHE.set(key, result)
+    with _compute_lock:
+        cached = _CACHE.get(key)  # 双检：等锁期间可能已被并发请求写入
+        if cached is not None:
+            return cached, True
+        c = compute_criteria(scoped, writeoffs, period)
+        result = {
+            "period": period,
+            "receivable": c["receivable"], "received": c["received"],
+            "collection_rate": float(c["collection_rate"]),
+            "overdue_amount": c["overdue_amount"], "overdue_count": c["overdue_count"],
+            "deposit_due": c["deposit_due"],
+            "aging_amount": c["aging_amount"], "aging_count": c["aging_count"],
+        }
+        _CACHE.set(key, result)
     return result, False
 
 

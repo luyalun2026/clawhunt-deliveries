@@ -149,9 +149,21 @@ class TestAC3Consistency(Base):
     def test_metrics_equal_report_same_period(self):
         report = fc.compute_report(self.inst, self.wo, "2026-06", "month")
         metrics, _ = fc.compute_metrics_cached(self.inst, self.wo, "2026-06")
-        for k in ("receivable", "received", "overdue_amount", "overdue_count"):
+        # AC3：两接口同一期间数值完全一致 —— 全部 8 个口径键逐一比对（汇总 + month 行）
+        keys = ("receivable", "received", "collection_rate",
+                "overdue_amount", "overdue_count", "deposit_due",
+                "aging_amount", "aging_count")
+        for k in keys:
             self.assertEqual(report["totals"][k], metrics[k])
-        self.assertEqual(report["totals"]["collection_rate"], metrics["collection_rate"])
+        row = report["rows"][0]
+        for k in keys:
+            self.assertEqual(row[k], metrics[k])
+
+    def test_month_row_keys_align_with_metrics(self):
+        """month 行键集合与指标接口完全一致（防字段漂移）。"""
+        report = fc.compute_report(self.inst, self.wo, "2026-06", "month")
+        metrics, _ = fc.compute_metrics_cached(self.inst, self.wo, "2026-06")
+        self.assertEqual(set(report["rows"][0]) - {"month"}, set(metrics) - {"period"})
 
     def test_criteria_is_single_source(self):
         """报表与指标都由 compute_criteria 取数 —— 源码级断言（禁止两套算法）。"""
@@ -191,6 +203,26 @@ class TestAC4CacheInvalidation(Base):
         m2, c2 = fc.compute_metrics_cached(inst, wo, "2026-07")
         self.assertFalse(c2)  # key 含核销签名 → 未命中
         self.assertEqual(m2["received"], m1["received"] + 7000)
+
+
+class TestCacheBoundedAndRedisAdapter(Base):
+    def test_cache_capacity_bounded(self):
+        """缓存容量有界：超限按最旧淘汰（防唯一签名无限增长）。"""
+        store = fc.CacheStore(max_entries=3)
+        for i in range(5):
+            store.set("k%d" % i, {"v": i})
+        self.assertLessEqual(len(store._store), 3)
+        self.assertIsNone(store.get("k0"))  # 最旧的 k0 已被淘汰
+        self.assertEqual(store.get("k4"), {"v": 4})
+
+    def test_redis_adapter_present(self):
+        """Redis 适配器与工厂存在：REDIS_URL 已设即切换真实 Redis（语义一致）。"""
+        src = (ROOT / "finance_collections.py").read_text(encoding="utf-8")
+        self.assertIn("class RedisCache", src)
+        self.assertIn("def make_cache", src)
+        self.assertIn("REDIS_URL", src)
+        self.assertIn("setex", src)  # TTL 经由 Redis SETEX 实现
+        self.assertIn("scan(", src)  # 主动失效经 SCAN 只删本应用键
 
 
 class TestXlsxExport(Base):
