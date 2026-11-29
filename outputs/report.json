@@ -1,0 +1,34 @@
+{
+ "period": "2026-06",
+ "group_by": "month",
+ "totals": {
+  "receivable": 590000,
+  "received": 450000,
+  "collection_rate": 0.6101694915254238,
+  "overdue_amount": 260000,
+  "overdue_count": 10,
+  "deposit_due": 25000,
+  "aging_amount": {
+   "1-30": 165000,
+   "31-60": 48000,
+   "61-90": 14000,
+   "90+": 33000
+  },
+  "aging_count": {
+   "1-30": 6,
+   "31-60": 2,
+   "61-90": 1,
+   "90+": 1
+  }
+ },
+ "rows": [
+  {
+   "month": "2026-06",
+   "receivable": 590000,
+   "received": 450000,
+   "collection_rate": 0.6101694915254238,
+   "overdue_amount": 260000,
+   "overdue_count": 10
+  }
+ ]
+}

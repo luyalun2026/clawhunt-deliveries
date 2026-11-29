@@ -1,0 +1,122 @@
+[
+ {
+  "id": "w01",
+  "installment_id": "i01",
+  "amount": 100000,
+  "date": "2026-06-10"
+ },
+ {
+  "id": "w02",
+  "installment_id": "i02",
+  "amount": 80000,
+  "date": "2026-06-15"
+ },
+ {
+  "id": "w03",
+  "installment_id": "i03",
+  "amount": 60000,
+  "date": "2026-06-18"
+ },
+ {
+  "id": "w04",
+  "installment_id": "i04",
+  "amount": 50000,
+  "date": "2026-06-20"
+ },
+ {
+  "id": "w05",
+  "installment_id": "i05",
+  "amount": 70000,
+  "date": "2026-06-25"
+ },
+ {
+  "id": "w06",
+  "installment_id": "i06",
+  "amount": 40000,
+  "date": "2026-06-15"
+ },
+ {
+  "id": "w07",
+  "installment_id": "i07",
+  "amount": 25000,
+  "date": "2026-06-22"
+ },
+ {
+  "id": "w08",
+  "installment_id": "i12",
+  "amount": 25000,
+  "date": "2026-06-28"
+ },
+ {
+  "id": "w09",
+  "installment_id": "i17",
+  "amount": 48000,
+  "date": "2026-07-22"
+ },
+ {
+  "id": "w10",
+  "installment_id": "i13",
+  "amount": 55000,
+  "date": "2026-07-06"
+ },
+ {
+  "id": "w11",
+  "installment_id": "i14",
+  "amount": 65000,
+  "date": "2026-07-15"
+ },
+ {
+  "id": "w12",
+  "installment_id": "i16",
+  "amount": 40000,
+  "date": "2026-07-10"
+ },
+ {
+  "id": "w13",
+  "installment_id": "i25",
+  "amount": 26000,
+  "date": "2026-07-08"
+ },
+ {
+  "id": "w14",
+  "installment_id": "i26",
+  "amount": 29000,
+  "date": "2026-07-12"
+ },
+ {
+  "id": "w15",
+  "installment_id": "i28",
+  "amount": 27000,
+  "date": "2026-07-22"
+ },
+ {
+  "id": "w16",
+  "installment_id": "i15",
+  "amount": 30000,
+  "date": "2026-07-20"
+ },
+ {
+  "id": "w17",
+  "installment_id": "i27",
+  "amount": 10000,
+  "date": "2026-07-18"
+ },
+ {
+  "id": "w18",
+  "installment_id": "i30",
+  "amount": 28000,
+  "date": "2026-07-30"
+ },
+ {
+  "id": "w19",
+  "installment_id": "i06",
+  "amount": 10000,
+  "date": "2026-07-05"
+ },
+ {
+  "id": "w20",
+  "installment_id": "i08",
+  "amount": 5000,
+  "date": "2026-07-02"
+ }
+]

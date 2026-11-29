@@ -1,41 +1,81 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 【S4-FIN-015】会员空间平台 · 回款报表与驾驶舱回款指标接口（交付包 #2881）
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+## 一、架构与范围
 
-## 验收标准逐条对应
+本交付包实现「回款报表 + 驾驶舱回款指标」两套口径入口，**共用同一组口径函数
+`compute_criteria()`**（结构上禁止各算一套）。报表接口与指标接口对应关系：
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 工单接口 | 本包对应实现 |
+| --- | --- |
+| `GET /api/finance/reports/collections?period=YYYY-MM&group_by=month\|sales_rep\|floor\|fee_type` | `finance_collections.py` → `compute_report()`（CLI `run --group-by ...`） |
+| `GET /api/finance/metrics?period=YYYY-MM` | `compute_metrics_cached()`（Redis 语义缓存 10 分钟 + 核销主动失效） |
+| 报表导出 xlsx | `export_report_xlsx()`（纯标准库最小 OOXML 写出） |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+统一技术约定落实：金额以「分」存整数、全程无浮点金额（回款率用 `Fraction`
+精确表示，输出层才转小数）；无第三方依赖（纯 Python 标准库）；只用虚构测试数据，
+不出现真实个人/企业信息；依赖的 S3-DASH（驾驶舱）、S2-IAM（身份/数据范围）用
+接口桩预留（见「对接点」），未强行虚构其数据。
 
-## 算法要点
+## 二、口径定义（口径库条目，实现在 `compute_criteria()`）
 
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
+1. **应收** = 到期日在期间内的分期金额之和；waived 与 cancelled 不计入；押金单列、不计入应收。
+2. **实收** = 期间内的核销金额（按核销日期归属期间；押金核销计入实收）。
+3. **当期回款率** = 期间内到期且在期末前结清的金额 ÷ 期间应收（押金不参与分子分母）。
+4. **逾期** = 期末时点 status=open 且到期日早于期末的分期（核销额只计「截止期末」，
+   期后的核销不改变历史口径）；不含押金/waived/cancelled。
+5. **账龄分布** = 逾期分期按「期末 − 到期日」分桶：1–30、31–60、61–90、90 天以上。
+6. **缓存** = 指标结果缓存 10 分钟（`CACHE_TTL_SECONDS=600`）；核销或状态变化时
+   由 `record_writeoff()` **主动失效**。
+7. **数据权限** = 招商顾问只能查本人数据（对接点见下）。
 
-## 运行
+## 三、验收标准逐条对应
+
+| # | 验收标准 | 对应实现与测试 |
+| --- | --- | --- |
+| 1 | 构造 30 条分期与 20 条核销，5 项指标与手算期望表一致 | `finance_collections.py build` 生成 30+20（确定性、无随机）；手算期望表 `configs/expected.json`；测试 `test_five_metrics_match_expected_table`：应收 590000 分、实收 450000 分、回款率 360000/590000、逾期 260000 分 10 笔，逐项与手算一致 |
+| 2 | waived、cancelled 与押金不计入回款率 | 口径第 1/3 条；测试 `test_waived_cancelled_deposit_excluded_from_rate`（i10 waived 20000、i11 cancelled 15000、i12 押金 25000 均不在应收与率内，押金单列 25000）、`test_waived_cancelled_never_overdue` |
+| 3 | 指标接口与报表接口同一期间的数值完全一致 | 两者唯一数据源为 `compute_criteria()`；测试 `test_metrics_equal_report_same_period` 五项指标全等 + `test_group_sums_equal_total`（分组行合计=汇总）+ `test_criteria_is_single_source`（源码级断言） |
+| 4 | 核销 1 笔后再次查询指标，缓存失效且数值更新 | `record_writeoff()` 主动 `invalidate_all()`；测试 `test_writeoff_invalidates_cache_and_updates_metrics`：二次查询命中缓存 → 核销 5000 分 → 未命中（缓存已失效）且实收恰好 +5000 |
+
+全量测试：`python finance_collections.py verify`（unittest 10 例，退出码 0；
+验证记录写入 `outputs/verification-run.txt`）。
+
+## 四、样例数据与手算表（2026-06）
+
+- `data/installments.json`：30 条分期（张/李/王/赵四位顾问 × A/B/C 楼层 ×
+  会员费/工位费/会议室/增值服务/押金，含 paid/open/waived/cancelled 四态、
+  3~8 月到期日分布，覆盖账龄四桶）。
+- `data/writeoffs.json`：20 条核销（6 月 8 条 + 7 月 12 条；w19/w20 为 7 月核销，
+  用于证明期后核销不改变 6 月口径）。
+- `configs/expected.json`：五项指标的手算期望表 + 逐笔明细推导（`_hand_note`）。
+
+## 五、运行方式
 
 ```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+python finance_collections.py build        # 生成样例数据
+python finance_collections.py run --period 2026-06 --group-by sales_rep --export-xlsx
+python finance_collections.py verify       # 全量测试 + 验证记录，退出码判定
+python -m unittest test_finance_collections -v   # 直接跑测试
 ```
 
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
+产物：`outputs/report.json`、`outputs/metrics.json`、`outputs/report-2026-06.xlsx`、
+`outputs/verification-run.txt`。
+
+## 六、对接点（README 声明，按统一技术约定用桩先行）
+
+1. **Redis**：`CacheStore`（内存模拟，TTL+主动失效语义一致）→ 真实部署替换为
+   Redis 客户端的 `get/setex` 与 `publish(invalidate)`，`compute_metrics_cached`
+   与 `record_writeoff` 无需改动。
+2. **S2-IAM 数据范围**：`compute_report/metrics` 接受按 `sales_rep` 过滤的入参
+   （CLI `run --group-by sales_rep` 已演示按顾问分组）；真实部署由 IAM 中间件
+   注入 `current_rep` 后在入口过滤，口径函数不动。
+3. **S3-DASH 驾驶舱**：`outputs/metrics.json` 的 JSON 结构即驾驶舱取数契约。
+4. **持久化**：样例数据为 JSON 文件；生产按统一约定迁 PostgreSQL 16 +
+   SQLAlchemy 2（分期/核销两表的字段在本包 dict 结构中已对齐）。
+
+## 七、边界与已知限制
+
+- xlsx 为最小 OOXML（单工作表、内联字符串），满足报表导出验收；复杂样式
+  （合并单元格、图表）不在本单范围。
+- 回款率输出为 float（由精确 `Fraction` 转换）；对账请以分子/分母整数为准。
+- 本包只含回款口径，不含开票（同模块其他工单）。
