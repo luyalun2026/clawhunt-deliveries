@@ -47,7 +47,7 @@ def _validate_inputs(installments, period, rep_scope):
     if not _PERIOD_RE.match(period or ""):
         raise ValueError("period 必须为 YYYY-MM 格式")
     if rep_scope is not None and rep_scope not in {it["sales_rep"] for it in installments}:
-        raise ValueError("rep_scope 必须是数据中已存在的招商顾问名")
+        raise ValueError("rep_scope 不在数据中")
 
 # ---------------------------------------------------------------------------
 # 数据模型（dict 结构，键名与统一技术约定的业务字段对齐）
@@ -136,7 +136,7 @@ def load_data():
     inst_path = DATA_DIR / "installments.json"
     wo_path = DATA_DIR / "writeoffs.json"
     if not inst_path.exists():
-        run_build()
+        raise FileNotFoundError("样例数据缺失：先运行 finance_collections.py build")
     return (json.loads(inst_path.read_text(encoding="utf-8")),
             json.loads(wo_path.read_text(encoding="utf-8")))
 
@@ -196,8 +196,7 @@ def compute_criteria(installments, writeoffs, period):
     overdue_count = 0
     aging = {"1-30": 0, "31-60": 0, "61-90": 0, "90+": 0}
     aging_count = {"1-30": 0, "31-60": 0, "61-90": 0, "90+": 0}
-    received = sum(w["amount"] for w in writeoffs
-                   if w["installment_id"] in inst_ids
+    received = sum(w["amount"] for w in writeoffs if w["installment_id"] in inst_ids
                    and first.isoformat() <= w["date"] <= last.isoformat())
     buckets = [("1-30", 1, 30), ("31-60", 31, 60), ("61-90", 61, 90), ("90+", 91, 10**9)]
 
@@ -212,13 +211,11 @@ def compute_criteria(installments, writeoffs, period):
             continue  # 不计入应收
         if in_period:
             receivable += it["amount"]
-            paid = _paid_amount_by(it["id"], writeoffs, upto=last.isoformat())
-            if paid >= it["amount"]:
+            if _paid_amount_by(it["id"], writeoffs, upto=last.isoformat()) >= it["amount"]:
                 settled_in_period += it["amount"]
         if it["status"] == "open" and due < last.isoformat():
             # 期末时点的逾期：只计「截止期末」的核销（7 月核销不影响 6 月口径）
-            paid_all = _paid_amount_by(it["id"], writeoffs, upto=last.isoformat())
-            remain = it["amount"] - paid_all
+            remain = it["amount"] - _paid_amount_by(it["id"], writeoffs, upto=last.isoformat())
             if remain > 0:
                 overdue_amount += remain
                 overdue_count += 1
@@ -285,19 +282,11 @@ def compute_report(installments, writeoffs, period, group_by="month", rep_scope=
                           "deposit_due", "aging_amount", "aging_count")}}]
     else:
         rows = group_by_key(scoped, writeoffs, period, group_by)
-    return {
-        "period": period,
-        "group_by": group_by,
-        "totals": {
-            "receivable": c["receivable"], "received": c["received"],
-            "collection_rate": float(c["collection_rate"]),
-            "overdue_amount": c["overdue_amount"],
-            "overdue_count": c["overdue_count"],
-            "deposit_due": c["deposit_due"],
-            "aging_amount": c["aging_amount"], "aging_count": c["aging_count"],
-        },
-        "rows": rows,
-    }
+    keys8 = ("receivable", "received", "collection_rate", "overdue_amount",
+             "overdue_count", "deposit_due", "aging_amount", "aging_count")
+    return {"period": period, "group_by": group_by,
+            "totals": {k: (float(c[k]) if k == "collection_rate" else c[k]) for k in keys8},
+            "rows": rows}
 
 
 # ---------------------------------------------------------------------------
