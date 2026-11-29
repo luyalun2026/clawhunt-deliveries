@@ -99,6 +99,16 @@ class TestRepScopeAndCacheKey(Base):
         _, hit_all = fc.compute_metrics_cached(self.inst, self.wo, "2026-06")
         self.assertFalse(hit_all)  # "all" 范围是独立 key，未被范围查询污染
 
+    def test_cache_key_inputs_validated(self):
+        """缓存 key 输入必须先校验：period 格式与顾问范围白名单。"""
+        with self.assertRaises(ValueError):
+            fc.compute_metrics_cached(self.inst, self.wo, "2026-13")
+        with self.assertRaises(ValueError):
+            fc.compute_metrics_cached(self.inst, self.wo, "attacker-01")
+        with self.assertRaises(ValueError):
+            fc.compute_metrics_cached(self.inst, self.wo, "2026-06",
+                                      rep_scope="attacker")
+
 
 class TestAC2Exclusions(Base):
     def test_waived_cancelled_deposit_excluded_from_rate(self):

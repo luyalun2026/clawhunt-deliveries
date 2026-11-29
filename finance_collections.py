@@ -23,6 +23,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import unittest
 import zipfile
 import xml.etree.ElementTree as ET
@@ -35,6 +36,18 @@ OUT_DIR = ROOT / "outputs"
 CONFIG_DIR = ROOT / "configs"
 
 CACHE_TTL_SECONDS = 600  # 指标缓存 10 分钟（与 Redis 对接点语义一致）
+_PERIOD_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")  # period 只允许 YYYY-MM
+
+
+def _validate_inputs(installments, period, rep_scope):
+    """缓存 key 的输入全部先校验（period 格式、顾问范围必须真实存在），
+    拒绝任意字符串进入缓存命名空间 —— 防止 key 污染/碰撞。"""
+    if not _PERIOD_RE.match(period or ""):
+        raise ValueError("period 必须为 YYYY-MM 格式")
+    if rep_scope is not None:
+        valid_reps = {it["sales_rep"] for it in installments}
+        if rep_scope not in valid_reps:
+            raise ValueError("rep_scope 必须是数据中已存在的招商顾问名")
 
 # ---------------------------------------------------------------------------
 # 数据模型（dict 结构，键名与统一技术约定的业务字段对齐）
@@ -333,7 +346,9 @@ def record_writeoff(writeoffs, installment_id, amount, date, writeoff_id=None):
 
 def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     """指标接口入口：结果缓存 10 分钟，核销后由 record_writeoff 主动失效。
-    缓存 key 含 org_id + period + 顾问范围 —— 防止跨组织/跨顾问串数据。"""
+    缓存 key 含 org_id + period + 顾问范围 —— 防止跨组织/跨顾问串数据。
+    period 与 rep_scope 先经 _validate_inputs 校验后才进 key（防缓存命名空间污染）。"""
+    _validate_inputs(installments, period, rep_scope)
     scoped = _scope_installments(installments, rep_scope=rep_scope)
     org_id = scoped[0]["org_id"] if scoped else "none"
     key = "metrics:%s:%s:%s" % (org_id, period, rep_scope or "all")
