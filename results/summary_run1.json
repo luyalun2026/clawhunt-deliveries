@@ -1,0 +1,231 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "list_default status 200": {
+                "name": "list_default status 200",
+                "path": "::list_default status 200",
+                "id": "ce8e0f0b1133aca5a43c13edee46ddf9",
+                "passes": 11335,
+                "fails": 0
+            },
+            "list_default 回包含 list/total": {
+                "name": "list_default 回包含 list/total",
+                "path": "::list_default 回包含 list/total",
+                "id": "f34622b4f2df44fe98b9e3abce2210d7",
+                "passes": 11335,
+                "fails": 0
+            },
+            "list_default 响应 <1s": {
+                "path": "::list_default 响应 <1s",
+                "id": "fce2c74575faf01726da8e52da69a03e",
+                "passes": 11335,
+                "fails": 0,
+                "name": "list_default 响应 <1s"
+            },
+            "filter_combo status 200": {
+                "name": "filter_combo status 200",
+                "path": "::filter_combo status 200",
+                "id": "7cb6ee1489b6f010dd15910d28ea14c8",
+                "passes": 11335,
+                "fails": 0
+            },
+            "filter_combo 回包含 list/total": {
+                "id": "5591c3330cb7ce34ee60997cb4afa0fe",
+                "passes": 11335,
+                "fails": 0,
+                "name": "filter_combo 回包含 list/total",
+                "path": "::filter_combo 回包含 list/total"
+            },
+            "filter_combo 响应 <1s": {
+                "path": "::filter_combo 响应 <1s",
+                "id": "62ef1b9716a6b8e3f1f419679ac94617",
+                "passes": 11335,
+                "fails": 0,
+                "name": "filter_combo 响应 <1s"
+            },
+            "search_company status 200": {
+                "name": "search_company status 200",
+                "path": "::search_company status 200",
+                "id": "eb5e8b748d71a01b45117dab96eaec70",
+                "passes": 11335,
+                "fails": 0
+            },
+            "search_company 回包含 list/total": {
+                "passes": 11335,
+                "fails": 0,
+                "name": "search_company 回包含 list/total",
+                "path": "::search_company 回包含 list/total",
+                "id": "006f2f9fe56a4fe5622b741431b9fa63"
+            },
+            "search_company 响应 <1s": {
+                "passes": 11335,
+                "fails": 0,
+                "name": "search_company 响应 <1s",
+                "path": "::search_company 响应 <1s",
+                "id": "4be573413a51cb66352d5ecfa7d7b038"
+            },
+            "search_contact status 200": {
+                "fails": 0,
+                "name": "search_contact status 200",
+                "path": "::search_contact status 200",
+                "id": "07ea97c885a9f4c738c6e52bc6093d24",
+                "passes": 11335
+            },
+            "search_contact 回包含 list/total": {
+                "id": "1fcfe2e7f67c8246c96148aac04e5887",
+                "passes": 11335,
+                "fails": 0,
+                "name": "search_contact 回包含 list/total",
+                "path": "::search_contact 回包含 list/total"
+            },
+            "search_contact 响应 <1s": {
+                "fails": 0,
+                "name": "search_contact 响应 <1s",
+                "path": "::search_contact 响应 <1s",
+                "id": "746f643c89a717358f373398c8054323",
+                "passes": 11335
+            },
+            "page_deep status 200": {
+                "passes": 11335,
+                "fails": 0,
+                "name": "page_deep status 200",
+                "path": "::page_deep status 200",
+                "id": "902f3e4ac4f57335af8c58bc18fe2fcf"
+            },
+            "page_deep 回包含 list/total": {
+                "id": "381e85a2849465313850059267c639a8",
+                "passes": 11335,
+                "fails": 0,
+                "name": "page_deep 回包含 list/total",
+                "path": "::page_deep 回包含 list/total"
+            },
+            "page_deep 响应 <1s": {
+                "name": "page_deep 响应 <1s",
+                "path": "::page_deep 响应 <1s",
+                "id": "ea9c5be09d6e5b5f7438d00bc68d4622",
+                "passes": 11335,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "checks": {
+            "passes": 170025,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 9838844,
+            "rate": 72326.47469516276
+        },
+        "data_received": {
+            "count": 111392141,
+            "rate": 818856.4497289014
+        },
+        "http_reqs": {
+            "count": 56675,
+            "rate": 416.62444829375784
+        },
+        "http_req_blocked": {
+            "avg": 0.006427310101455663,
+            "min": 0,
+            "med": 0,
+            "max": 10.3315,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.003466854874283192,
+            "min": 0,
+            "med": 0,
+            "max": 10.3315,
+            "p(90)": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 56675,
+            "thresholds": {
+                "rate<0.005": false
+            },
+            "value": 0
+        },
+        "iterations": {
+            "count": 11335,
+            "rate": 83.32488965875157
+        },
+        "vus_max": {
+            "value": 150,
+            "min": 150,
+            "max": 150
+        },
+        "vus": {
+            "value": 15,
+            "min": 0,
+            "max": 150
+        },
+        "http_req_duration": {
+            "avg": 17.65333230348474,
+            "min": 0,
+            "med": 14.9664,
+            "max": 271.8732,
+            "p(90)": 35.8129,
+            "p(95)": 42.576229999999995,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 17.65333230348474,
+            "min": 0,
+            "med": 14.9664,
+            "max": 271.8732,
+            "p(90)": 35.8129,
+            "p(95)": 42.576229999999995
+        },
+        "iteration_duration": {
+            "max": 1370.1957,
+            "p(90)": 1175.4864,
+            "p(95)": 1204.1618599999997,
+            "avg": 1089.8072088398746,
+            "min": 1008.558,
+            "med": 1079.6365
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "max": 3.2867,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.010299003087781219
+        },
+        "http_req_waiting": {
+            "avg": 14.932059071901236,
+            "min": 0,
+            "med": 12.4175,
+            "max": 260.3775,
+            "p(90)": 30.97126,
+            "p(95)": 36.85959999999999
+        },
+        "http_req_receiving": {
+            "avg": 2.7109742284958247,
+            "min": 0,
+            "med": 2.021,
+            "max": 103.4946,
+            "p(90)": 5.856679999999999,
+            "p(95)": 7.449809999999998
+        }
+    }
+}

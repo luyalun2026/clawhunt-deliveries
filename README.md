@@ -1,41 +1,47 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 工单 #2963 · S4-PERF-002 k6 压测脚本：会员列表、筛选与搜索
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+k6 v2.4.0 实测通过。脚本覆盖 4 类请求 + P95/错误率阈值（abortOnFail）；附一次真实测试环境运行的结果文件与一次阈值不达标的非零退出码演示。全部数据虚构。
 
-## 验收标准逐条对应
+## 一、验收标准逐条对照（实测）
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 验收标准 | 交付物 | 验证方式 |
+|---|---|---|
+| 1. 脚本覆盖 4 类请求并设置 P95 与错误率阈值 | perf/k6/members_list.js（list_default / filter_combo / search_company / search_contact / page_deep） | results/summary_run1.json：56675 请求全过 checks |
+| 2. 阈值不达标时 k6 以非零退出码结束 | thresholds 带 abortOnFail: true | Run 2 实测：延迟桩（1200ms）→ P95 1239.8ms 越限 → **进程退出码 99**，日志含 "thresholds ... were crossed; ... abortOnFail"（results/k6_threshold_fail_stdout.txt） |
+| 3. 附一次在测试环境运行的结果文件 | results/summary_run1.json + k6_run1_stdout.txt + run_report.md | Run 1 实测：P95 42.6ms < 1000ms、错误率 0 < 0.005，退出码 0；数字全部由 --summary-export 自动提取（scripts/make_report.py） |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+## 二、负载剖面
 
-## 算法要点
+- 全量（脚本默认）：50 VU 持续 10 分钟 → 分 5 步加压到 150 VU（30/60/90/120/150，每步 2m）→ 150 VU 持续 5 分钟。总时长约 25 分钟。
+- 冒烟（`K6_QUICK=1`）：Run 1 证据即此剖面（约 2.5 分钟）；场景结构、四类请求轮换与阈值判定逻辑与全量一致，仅时长缩放。README 声明，便于无长时间测试环境时的验证。
+- 阈值：`http_req_duration p(95)<1000`、`http_req_failed rate<0.005`，均 abortOnFail。
 
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
+## 三、环境变量
 
-## 运行
+| 变量 | 必填 | 说明 |
+|---|---|---|
+| K6_TARGET_URL | 是 | 被测地址；缺失时脚本 fail fast 抛错 |
+| K6_API_TOKEN | 否 | Bearer 令牌（桩服务不校验） |
+| K6_TEST_KEYWORDS | 否 | 逗号分隔自定义搜索关键词 |
+| K6_QUICK | 否 | =1 时使用冒烟剖面 |
+
+## 四、复现
 
 ```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+# 1) 起桩（测试环境）
+python scripts/stub_server.py          # 127.0.0.1:8077
+# 2) 冒烟剖面实测
+K6_TARGET_URL=http://127.0.0.1:8077 K6_QUICK=1 k6 run perf/k6/members_list.js --summary-export results/summary_run1.json
+# 3) 阈值不达标演示
+STUB_PORT=8078 STUB_DELAY_MS=1200 python scripts/stub_server.py
+K6_TARGET_URL=http://127.0.0.1:8078 K6_QUICK=1 k6 run perf/k6/members_list.js --vus 5 --duration 20s   # 退出码 99
+# 4) 重新生成报告（自动提取，无手写数字）
+python scripts/make_report.py
 ```
 
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
+边界行为（桩实现 + README 记录）：空关键词/超长关键词 → 400；第 20 页有数据（500 条种子）；`search_in=company|contact` 分字段检索。
+
+## 五、对接点
+
+- 真实接口路径/响应结构以桩为准（`{list, total, page, page_size}`）；S2-CRM 合入后仅改 K6_TARGET_URL 与按需调整 checks 字段名。
+- k6 版本：v2.4.0（go1.26.11）。

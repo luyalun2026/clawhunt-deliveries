@@ -1,0 +1,9 @@
+INFO:     Started server process [4624]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8078 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55169 - "GET /api/crm/members?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55167 - "GET /api/crm/members?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55164 - "GET /api/crm/members?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55165 - "GET /api/crm/members?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55168 - "GET /api/crm/members?page=1&page_size=20 HTTP/1.1" 200 OK
