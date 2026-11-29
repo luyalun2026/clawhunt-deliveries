@@ -273,3 +273,18 @@ def test_prompt_instructs_not_found_key():
     from app.prompts import render_prompt
     p = render_prompt("term", {"term": {"effective_date": "生效日"}}, "原文")
     assert "not_found" in p
+
+
+def test_review_queue_amounts_parsed_by_program():
+    """金额数值由程序从原文解析（返工整改）：复核队列中 value 非空的行必须附
+    amounts = parse_amounts 程序解析结果（如 '120000元'），AI 不参与任何计算。"""
+    from app.extractor import build_review_queue, GroupResult, FieldResult
+    res = GroupResult(group="amount_payment")
+    res.fields["total_amount_quote"] = FieldResult(
+        value="总金额为人民币 12 万元（¥120000 元）", quote="总金额为人民币 12 万元",
+        confidence_self=0.97, not_found=False)
+    res.fields["payment_terms_quote"] = FieldResult(not_found=True)
+    rows = build_review_queue({"amount_payment": res})
+    by = {r["field"]: r for r in rows}
+    assert by["total_amount_quote"]["amounts"] == ["12万元", "120000元"]
+    assert by["payment_terms_quote"]["amounts"] == []

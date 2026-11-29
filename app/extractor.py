@@ -262,7 +262,11 @@ def parse_amounts(text: str) -> List[str]:
 
 
 def build_review_queue(results: Dict[str, GroupResult]) -> List[Dict]:
-    """全部抽取结果进入人工复核队列（不直接对外发送）。"""
+    """全部抽取结果进入人工复核队列（不直接对外发送）。
+
+    金额数值由程序从原文解析（parse_amounts）：凡 value 非空的行，
+    附 amounts = 原文中程序解析出的归一化金额数值列表，AI 不参与计算。
+    """
     rows = []
     for g, res in results.items():
         for fname, fr in res.fields.items():
@@ -273,6 +277,7 @@ def build_review_queue(results: Dict[str, GroupResult]) -> List[Dict]:
                 "not_found": fr.not_found,
                 "quote_not_found": fr.quote_not_found,
                 "llm_failed": fr.llm_failed,
+                "amounts": parse_amounts(fr.value) if fr.value else [],
                 "needs_human_review": True,
             })
     return rows
