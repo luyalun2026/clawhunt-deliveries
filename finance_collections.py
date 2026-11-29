@@ -46,10 +46,8 @@ def _validate_inputs(installments, period, rep_scope):
     拒绝任意字符串进入缓存命名空间 —— 防止 key 污染/碰撞。"""
     if not _PERIOD_RE.match(period or ""):
         raise ValueError("period 必须为 YYYY-MM 格式")
-    if rep_scope is not None:
-        valid_reps = {it["sales_rep"] for it in installments}
-        if rep_scope not in valid_reps:
-            raise ValueError("rep_scope 必须是数据中已存在的招商顾问名")
+    if rep_scope is not None and rep_scope not in {it["sales_rep"] for it in installments}:
+        raise ValueError("rep_scope 必须是数据中已存在的招商顾问名")
 
 # ---------------------------------------------------------------------------
 # 数据模型（dict 结构，键名与统一技术约定的业务字段对齐）
@@ -227,8 +225,7 @@ def compute_criteria(installments, writeoffs, period):
                 days = (last - dt.date.fromisoformat(due)).days
                 for name, lo, hi in buckets:
                     if lo <= days <= hi:
-                        aging[name] += remain
-                        aging_count[name] += 1
+                        aging[name] += remain; aging_count[name] += 1
                         break
     rate = Fraction(settled_in_period, receivable) if receivable else Fraction(0)
     return {
@@ -282,7 +279,7 @@ def compute_report(installments, writeoffs, period, group_by="month", rep_scope=
     if group_by == "month":
         # month 行与指标接口 compute_metrics_cached 同 key 集合（AC3：两接口同一期间数值完全一致）
         rows = [{"month": period, **{k: (float(v) if k == "collection_rate" else v)
-                 for k, v in compute_criteria(scoped, writeoffs, period).items()
+                 for k, v in c.items()
                  if k in ("receivable", "received", "collection_rate",
                           "overdue_amount", "overdue_count",
                           "deposit_due", "aging_amount", "aging_count")}}]
@@ -340,15 +337,12 @@ class CacheStore:
         with self._lock:
             self._tick()
             self._store[key] = (value, self._now)
-            # 容量有界：先清过期，仍超限则按写入时间淘汰最旧
-            if len(self._store) > self._max:
-                expired = [k for k, (v, ts) in self._store.items()
-                           if self._now - ts > CACHE_TTL_SECONDS]
-                for k in expired:
+            if len(self._store) > self._max:  # 容量有界：先清过期，仍超限淘汰最旧
+                for k in [k for k, (v, ts) in self._store.items()
+                          if self._now - ts > CACHE_TTL_SECONDS]:
                     del self._store[k]
                 while len(self._store) > self._max:
-                    oldest = min(self._store, key=lambda k: self._store[k][1])
-                    del self._store[oldest]
+                    del self._store[min(self._store, key=lambda k: self._store[k][1])]
 
     def invalidate_all(self):
         with self._lock:
@@ -357,8 +351,7 @@ class CacheStore:
 
 class RedisCache:
     """真实 Redis 适配器（redis-py）：语义与 CacheStore 严格一致。
-    get/set(带 TTL)/invalidate_all；invalidate_all 用 SCAN 匹配本应用
-    key 前缀 metrics:* 只删自己的键。设 REDIS_URL 即由 make_cache() 启用。"""
+    设 REDIS_URL 即由 make_cache() 启用；失效用 SCAN 只删本应用键。"""
     PREFIX = "metrics:"
 
     def __init__(self, url):
@@ -375,19 +368,11 @@ class RedisCache:
         self._r.setex(self.PREFIX + key, CACHE_TTL_SECONDS, _json.dumps(value))
 
     def invalidate_all(self):
-        cursor, keys = 0, []
-        while True:
-            cursor, batch = self._r.scan(cursor, match=self.PREFIX + "*", count=100)
-            keys.extend(batch)
-            if cursor == 0:
-                break
-        if keys:
-            self._r.delete(*keys)
+        self._r.delete(*self._r.scan_iter(match=self.PREFIX + "*"))
 
 
 def make_cache():
-    """缓存工厂：REDIS_URL 已设 → RedisCache（真实 Redis，10 分钟 TTL）；
-    否则 → CacheStore（内存等价实现，离线测试零依赖）。"""
+    """REDIS_URL 已设 → RedisCache（真实 Redis，TTL 600s）；否则内存 CacheStore。"""
     import os
     url = os.environ.get("REDIS_URL")
     if url:
@@ -403,8 +388,12 @@ _compute_lock = threading.Lock()  # compute_metrics_cached 双检锁（消除并
 
 
 def record_writeoff(writeoffs, installment_id, amount, date, writeoff_id=None):
-    """核销入账 → 主动失效指标缓存（口径：核销或状态变化时主动失效）。"""
-    writeoff_id = writeoff_id or ("w%02d" % (len(writeoffs) + 1))
+    """核销入账 → 主动失效指标缓存（口径：核销或状态变化时主动失效）。
+    ID 取既有最大序号 +1（非列表长度），避免预置核销导致 ID 碰撞覆盖。"""
+    if writeoff_id is None:
+        nums = [int(w["id"][1:]) for w in writeoffs
+                if w["id"].startswith("w") and w["id"][1:].isdigit()]
+        writeoff_id = "w%03d" % (max(nums, default=0) + 1)
     writeoffs.append({"id": writeoff_id, "installment_id": installment_id,
                       "amount": amount, "date": date})
     _CACHE.invalidate_all()
@@ -420,9 +409,11 @@ def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     同一 key 并发请求只有一次真实计算（消除重复计算竞态）。"""
     _validate_inputs(installments, period, rep_scope)
     scoped = _scope_installments(installments, rep_scope=rep_scope)
-    org_id = scoped[0]["org_id"] if scoped else "none"
+    # 缓存 key 的 org 段取 scoped 全部 org_id 的签名（非首行），
+    # 多 org 数据混入也不会撞 key。
+    org_key = hashlib.sha1(repr(sorted({str(it.get("org_id")) for it in scoped})).encode()).hexdigest()[:8]
     wo_sig = hashlib.sha1(repr(sorted((w["id"], w["installment_id"], int(w["amount"]), w["date"]) for w in writeoffs)).encode()).hexdigest()[:12]
-    key = "metrics:%s:%s:%s:%s" % (org_id, period, rep_scope or "all", wo_sig)
+    key = "metrics:%s:%s:%s:%s" % (org_key, period, rep_scope or "all", wo_sig)
     cached = _CACHE.get(key)
     if cached is not None:
         return cached, True

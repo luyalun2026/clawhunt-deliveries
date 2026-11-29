@@ -222,7 +222,7 @@ class TestCacheBoundedAndRedisAdapter(Base):
         self.assertIn("def make_cache", src)
         self.assertIn("REDIS_URL", src)
         self.assertIn("setex", src)  # TTL 经由 Redis SETEX 实现
-        self.assertIn("scan(", src)  # 主动失效经 SCAN 只删本应用键
+        self.assertIn("scan_iter(", src)  # 主动失效经 SCAN 只删本应用键
 
 
 class TestXlsxExport(Base):
