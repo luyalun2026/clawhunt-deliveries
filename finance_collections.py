@@ -239,16 +239,19 @@ def compute_criteria(installments, writeoffs, period):
     }
 
 
-def group_by_key(installments, writeoffs, period, key_field):
+def group_by_key(installments, writeoffs, period, key_field, rep_scope=None):
     """报表分组：与指标共用 compute_criteria 的口径，仅换分组维度。
+    rep_scope 与 metrics 接口同参同实现（同一 _scope_installments 收窄）：
+    分组入口自行收窄，调用方传已收窄集合时过滤为幂等，两接口口径强制一致。
     分组行内的五项指标同样来自 compute_criteria（按组过滤后重算）。"""
     rows = []
+    scoped = _scope_installments(installments, rep_scope=rep_scope)
     # 分组键含押金分期（押金单列为独立行，其核销计入该行实收，保证行合计=汇总）；
     # waived/cancelled 无核销、不计应收，不产生分组行。
-    keys = sorted({it[key_field] for it in installments
+    keys = sorted({it[key_field] for it in scoped
                    if it["status"] not in ("waived", "cancelled")})
     for k in keys:
-        sub_i = [it for it in installments if it[key_field] == k]
+        sub_i = [it for it in scoped if it[key_field] == k]
         c = compute_criteria(sub_i, writeoffs, period)
         rows.append({key_field: k, "receivable": c["receivable"],
                      "received": c["received"],
@@ -281,7 +284,7 @@ def compute_report(installments, writeoffs, period, group_by="month", rep_scope=
                           "overdue_amount", "overdue_count",
                           "deposit_due", "aging_amount", "aging_count")}}]
     else:
-        rows = group_by_key(scoped, writeoffs, period, group_by)
+        rows = group_by_key(scoped, writeoffs, period, group_by, rep_scope=rep_scope)
     keys8 = ("receivable", "received", "collection_rate", "overdue_amount",
              "overdue_count", "deposit_due", "aging_amount", "aging_count")
     return {"period": period, "group_by": group_by,
@@ -400,8 +403,8 @@ def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     scoped = _scope_installments(installments, rep_scope=rep_scope)
     # 缓存 key 的 org 段取 scoped 全部 org_id 的签名（非首行），
     # 多 org 数据混入也不会撞 key。
-    org_key = hashlib.sha1(repr(sorted({str(it.get("org_id")) for it in scoped})).encode()).hexdigest()[:8]
-    wo_sig = hashlib.sha1(repr(sorted((w["id"], w["installment_id"], int(w["amount"]), w["date"]) for w in writeoffs)).encode()).hexdigest()[:12]
+    org_key = hashlib.sha256(repr(sorted({str(it.get("org_id")) for it in scoped})).encode()).hexdigest()[:8]
+    wo_sig = hashlib.sha256(repr(sorted((w["id"], w["installment_id"], int(w["amount"]), w["date"]) for w in writeoffs)).encode()).hexdigest()[:12]
     key = "metrics:%s:%s:%s:%s" % (org_key, period, rep_scope or "all", wo_sig)
     cached = _CACHE.get(key)
     if cached is not None:

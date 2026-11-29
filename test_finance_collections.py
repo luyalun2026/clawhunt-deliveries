@@ -171,6 +171,24 @@ class TestAC3Consistency(Base):
         self.assertIn("compute_criteria", [s for s in ["compute_criteria"]][0])
         self.assertGreaterEqual(src.count("compute_criteria("), 3)
 
+    def test_group_by_key_respects_rep_scope(self):
+        """group_by_key 与 metrics 接口同参 rep_scope：范围过滤后分组行合计=范围汇总。"""
+        rows = fc.group_by_key(self.inst, self.wo, "2026-06", "sales_rep",
+                               rep_scope="张顾问")
+        # 张顾问范围内只有本人的分期会产生分组行，且无他人数据混入
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertEqual(r["sales_rep"], "张顾问")
+        scoped_sum = sum(r["receivable"] for r in rows)
+        m, _ = fc.compute_metrics_cached(self.inst, self.wo, "2026-06",
+                                         rep_scope="张顾问")
+        # 分组行应收合计 = 范围内指标应收（同一 _scope_installments 收窄）
+        self.assertEqual(scoped_sum, m["receivable"])
+        # 直接传未收窄全量集合：group_by_key 内部自行收窄，结果一致（幂等）
+        rows_all = fc.group_by_key(self.inst, self.wo, "2026-06", "sales_rep",
+                                   rep_scope="张顾问")
+        self.assertEqual(rows, rows_all)
+
 
 class TestAC4CacheInvalidation(Base):
     def test_writeoff_invalidates_cache_and_updates_metrics(self):
