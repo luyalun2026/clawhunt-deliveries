@@ -1,41 +1,44 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 工单 #2737 · S4-E2E-002 虚构测试数据工厂：会员企业、联系人、员工与房源
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+Python 数据工厂（Faker zh_CN，seed 可配置、默认固定）。build_* 只生成字典，create_* 调用接口落库（client 注入，桩或真实接口）。全部记录带 run_id 标签，数据全部虚构。
 
-## 验收标准逐条对应
+## 一、验收标准逐条对照（pytest 实跑，13 passed）
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 验收标准 | 实现 | 验证方式 |
+|---|---|---|
+| 1. 同一 seed 连续两次生成 100 家企业，输出 JSON diff 为空 | Faker.seed_instance + random.Random(seed) + 受控 uuid（getrandbits）三重固定 | TestAC1Reproducible：sample_enterprises(100) 两次 json.dumps(sort_keys) 相等；E2E_FACTORY_SEED 环境变量覆盖生效 |
+| 2. 统一社会信用代码 100% 通过校验位 | GB 32100-2017 算法（30 字符集去 I/O/S/V/Z，加权因子 mod 31） | TestAC2Uscc：100 条样本全过 + 5 类负样本（改校验位/改主体/长度/排除字符）全拒 |
+| 3. 企业名以「（虚构）」结尾、联系人姓名以「测试」开头 | 字段生成器模板固定 | TestAC3Naming：100 家企业 + 全部联系人逐条断言 |
+| 4. 7 类员工各 1 个账号并成功登录测试环境 | build_staff_team 按 STAFF_ROLES 七岗位；create_staff_and_login 走桩登录 | TestAC4StaffLogin：7 类各 1 个、token 三段式可验签（pytest 输出见 outputs/run-report.md） |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+## 二、对象与字段
 
-## 算法要点
+- **会员企业**：名称「示例×科技/贸易/制造/物流/咨询/文化有限公司（虚构）」、uscc（校验位通过）、产业方向取自 10 项标签字典、lifecycle_status。
+- **联系人**：姓名「测试×NN」、手机号由虚构号段生成器产生（190/192 前缀，不与现网号段重叠）、职务、是否决策人。
+- **员工账号**：招商顾问 / 运营主管 / 会所负责人 / 会员经理 / 前台 / 财务 / 管理员 7 类。
+- **楼层与房源**：独立办公室（含工位数）、开放工位区（含工位数）、共享空间（count_rentable=False 不计出租率、工位数为 0）。
+- **价格规则**：会籍档位 × 空间类型 × 租期 × 付款方式，amount_cents 整数分（负值/小数拒绝）。
 
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
+## 三、批量与覆盖
 
-## 运行
+- `build_companies(count=100)` 批量；`build_company({...overrides})` 单字段覆盖（覆盖后仍过校验，测试断言）。
+- `count=0` 返回空列表。
+- run_id：`run-<seed>`，每条记录必带（测试断言）。
+
+## 四、create_* 与对接点
+
+- create_* 接受 client 参数（duck-typing：`client.post(path, json=...)`）；测试用 `tests/stub_client.py`（本地 HMAC-JWT 登录桩），真实环境替换为 `requests.Session` 即可，接口路径 `/api/crm/companies`、`/api/iam/staff` 以 README 常量为准。
+- S2-CRM / S2-IAM / S2-SPACE 未合入时全部桩先行。
+
+## 五、样例输出与复现
+
+- `outputs/enterprises_100.json`：seed=20261129 的 100 家企业（含联系人/房源/价格规则），run_id=run-20261129。
 
 ```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+git clone --branch 2737 https://github.com/luyalun2026/clawhunt-deliveries.git
+cd clawhunt-deliveries
+python -m pytest tests -q            # 见 outputs/run-report.md 实测汇总（13 passed）
+python verify.py                     # 重新生成 outputs/
 ```
 
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
+依赖：faker、pytest。`outputs/verify.json` 由 pytest junit 自动提取（13 passed / 0 failed / all_groups_passed=true），无手写数字。

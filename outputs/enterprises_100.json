@@ -1,0 +1,8008 @@
+{
+ "seed": 20261129,
+ "run_id": "run-20261129",
+ "count": 100,
+ "companies": [
+  {
+   "name": "示例自己物流有限公司（虚构）",
+   "uscc": "M95UY1C9PQT56L02F8",
+   "industry": "智能制造",
+   "lifecycle_status": "signing",
+   "seq": 1,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙101",
+     "phone": "19064391582",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲102",
+     "phone": "19234389999",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1009410,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例必须贸易有限公司（虚构）",
+   "uscc": "CGG2RWLDK0KJKR1X7A",
+   "industry": "智能制造",
+   "lifecycle_status": "churned",
+   "seq": 2,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙105",
+     "phone": "19267352302",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁106",
+     "phone": "19218001132",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 749287,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例全部科技有限公司（虚构）",
+   "uscc": "7FNC10JDTG0YFLH9JA",
+   "industry": "新材料",
+   "lifecycle_status": "prospect",
+   "seq": 3,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙108",
+     "phone": "19231790947",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊109",
+     "phone": "19083524024",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊110",
+     "phone": "19248782482",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 562602,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 239516,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例关于贸易有限公司（虚构）",
+   "uscc": "RTJ1PBFWD7KK1Y0XRR",
+   "industry": "集成电路",
+   "lifecycle_status": "churned",
+   "seq": 4,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙112",
+     "phone": "19283556185",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊113",
+     "phone": "19295558906",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙114",
+     "phone": "19278886545",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 591452,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 712521,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例设计物流有限公司（虚构）",
+   "uscc": "AJMQ2PCP888P0MWX1K",
+   "industry": "生物医药",
+   "lifecycle_status": "active",
+   "seq": 5,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁117",
+     "phone": "19023464016",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙118",
+     "phone": "19248634102",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 135536,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1407407,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例进行咨询有限公司（虚构）",
+   "uscc": "460HEXMMAF5D6E769M",
+   "industry": "文化创意",
+   "lifecycle_status": "prospect",
+   "seq": 6,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁121",
+     "phone": "19056472462",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 3,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1184777,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例搜索文化有限公司（虚构）",
+   "uscc": "86L0W5BL7TL7G1NEAU",
+   "industry": "现代农业",
+   "lifecycle_status": "churned",
+   "seq": 7,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲124",
+     "phone": "19030583294",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 6,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 7,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 1111744,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 67148,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例那么咨询有限公司（虚构）",
+   "uscc": "A590BFGCYGAQ56LAKP",
+   "industry": "集成电路",
+   "lifecycle_status": "at_risk",
+   "seq": 8,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁127",
+     "phone": "19033282031",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲128",
+     "phone": "19219640528",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 10,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 1277284,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例同时文化有限公司（虚构）",
+   "uscc": "T548MPCR5DFC34QPN7",
+   "industry": "绿色低碳",
+   "lifecycle_status": "prospect",
+   "seq": 9,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊131",
+     "phone": "19250696400",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 13,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 14,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "quarterly",
+     "amount_cents": 194707,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 1137397,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例功能文化有限公司（虚构）",
+   "uscc": "CX9NJLXMPEJRJA89JU",
+   "industry": "绿色低碳",
+   "lifecycle_status": "active",
+   "seq": 10,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙134",
+     "phone": "19274470514",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊135",
+     "phone": "19016690694",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1082998,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例以下文化有限公司（虚构）",
+   "uscc": "K8E9KALDPJ401XQ44C",
+   "industry": "绿色低碳",
+   "lifecycle_status": "at_risk",
+   "seq": 11,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲137",
+     "phone": "19000949917",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 19,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1205792,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 514722,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例工作物流有限公司（虚构）",
+   "uscc": "58U8D4BDKLDDERKC50",
+   "industry": "文化创意",
+   "lifecycle_status": "prospect",
+   "seq": 12,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁140",
+     "phone": "19281603837",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1503838,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例发表贸易有限公司（虚构）",
+   "uscc": "Q790E7J0FFXPPULPD5",
+   "industry": "集成电路",
+   "lifecycle_status": "churned",
+   "seq": 13,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙142",
+     "phone": "19257558516",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 335015,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 1886869,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例具有物流有限公司（虚构）",
+   "uscc": "P0CKH1BEQ7X38W76GM",
+   "industry": "生物医药",
+   "lifecycle_status": "prospect",
+   "seq": 14,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊145",
+     "phone": "19028225231",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲146",
+     "phone": "19053444452",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁147",
+     "phone": "19275905013",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 10,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 1137850,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例个人咨询有限公司（虚构）",
+   "uscc": "C5XNRUE4KX7CCMYKQ0",
+   "industry": "数字经济",
+   "lifecycle_status": "prospect",
+   "seq": 15,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁150",
+     "phone": "19296705816",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙151",
+     "phone": "19048047575",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲152",
+     "phone": "19284872025",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 14,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 792346,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例系统咨询有限公司（虚构）",
+   "uscc": "CH8FX4YE2NHTJMR1UF",
+   "industry": "数字经济",
+   "lifecycle_status": "prospect",
+   "seq": 16,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲154",
+     "phone": "19287735918",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙155",
+     "phone": "19201554929",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 858264,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例不会科技有限公司（虚构）",
+   "uscc": "38HK3LGCK3C4RAAAR3",
+   "industry": "现代服务",
+   "lifecycle_status": "prospect",
+   "seq": 17,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙157",
+     "phone": "19227146160",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲158",
+     "phone": "19229518078",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 60735,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例你们物流有限公司（虚构）",
+   "uscc": "DRAKNYCBQXW6NXLQBC",
+   "industry": "智能制造",
+   "lifecycle_status": "churned",
+   "seq": 18,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙161",
+     "phone": "19210433845",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊162",
+     "phone": "19004830628",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 767220,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 668572,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例她的物流有限公司（虚构）",
+   "uscc": "X607FF422W27DMN70X",
+   "industry": "数字经济",
+   "lifecycle_status": "churned",
+   "seq": 19,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙164",
+     "phone": "19022441374",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲165",
+     "phone": "19222667869",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 7,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 387558,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例最大科技有限公司（虚构）",
+   "uscc": "3B5EN0HFQ3KKE7C8ET",
+   "industry": "绿色低碳",
+   "lifecycle_status": "churned",
+   "seq": 20,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁167",
+     "phone": "19049204528",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 710869,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例北京文化有限公司（虚构）",
+   "uscc": "PMMQ0LT71X2RXB596J",
+   "industry": "生物医药",
+   "lifecycle_status": "churned",
+   "seq": 21,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁169",
+     "phone": "19249127827",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1386411,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 708715,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例到了咨询有限公司（虚构）",
+   "uscc": "BGAW9HU3JNR1LFTE9T",
+   "industry": "集成电路",
+   "lifecycle_status": "signing",
+   "seq": 22,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲172",
+     "phone": "19052573903",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙173",
+     "phone": "19012839377",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 89695,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 831935,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例必须文化有限公司（虚构）",
+   "uscc": "YAM8CRT90CAB1CDK3J",
+   "industry": "新材料",
+   "lifecycle_status": "prospect",
+   "seq": 23,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊176",
+     "phone": "19017904476",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 18,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 861053,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 1429210,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例当然文化有限公司（虚构）",
+   "uscc": "QFXWK3AMGUHN8U57BA",
+   "industry": "现代农业",
+   "lifecycle_status": "churned",
+   "seq": 24,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙178",
+     "phone": "19242595641",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙179",
+     "phone": "19248794863",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙180",
+     "phone": "19012220335",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 107548,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 259157,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例时间制造有限公司（虚构）",
+   "uscc": "XP5R4UFPW8FQ4BL5G5",
+   "industry": "文化创意",
+   "lifecycle_status": "at_risk",
+   "seq": 25,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁182",
+     "phone": "19028833132",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊183",
+     "phone": "19246962927",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 6,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 1666275,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 1285425,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例汽车咨询有限公司（虚构）",
+   "uscc": "LW0Y3460QWDNE06MQ9",
+   "industry": "绿色低碳",
+   "lifecycle_status": "signing",
+   "seq": 26,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲186",
+     "phone": "19257750898",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1535827,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1179016,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例威望咨询有限公司（虚构）",
+   "uscc": "D58RX0DQRE45MER80P",
+   "industry": "文化创意",
+   "lifecycle_status": "at_risk",
+   "seq": 27,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲189",
+     "phone": "19295378676",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1720410,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例帮助贸易有限公司（虚构）",
+   "uscc": "AKBK87QF934X8G7YTF",
+   "industry": "集成电路",
+   "lifecycle_status": "churned",
+   "seq": 28,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊192",
+     "phone": "19200755848",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁193",
+     "phone": "19085731928",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 1302756,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1342517,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例系统贸易有限公司（虚构）",
+   "uscc": "001EMNJ8J196A6YQ8T",
+   "industry": "现代农业",
+   "lifecycle_status": "active",
+   "seq": 29,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲195",
+     "phone": "19255875457",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲196",
+     "phone": "19091052182",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 18,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 73749,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例出现物流有限公司（虚构）",
+   "uscc": "BW8FLJQCY1FHUTHRN2",
+   "industry": "生物医药",
+   "lifecycle_status": "prospect",
+   "seq": 30,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊198",
+     "phone": "19012602081",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙199",
+     "phone": "19299845106",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1420114,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例质量贸易有限公司（虚构）",
+   "uscc": "C2L844F7R3XW9LNM8P",
+   "industry": "文化创意",
+   "lifecycle_status": "signing",
+   "seq": 31,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊201",
+     "phone": "19208733666",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 3,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "quarterly",
+     "amount_cents": 1568264,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例操作文化有限公司（虚构）",
+   "uscc": "76Y4HQNEKTHAWQGL1N",
+   "industry": "集成电路",
+   "lifecycle_status": "active",
+   "seq": 32,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁204",
+     "phone": "19046968852",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁205",
+     "phone": "19071243474",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 7,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1900165,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例中国贸易有限公司（虚构）",
+   "uscc": "MJWJNNC87RDC7PMYK8",
+   "industry": "绿色低碳",
+   "lifecycle_status": "prospect",
+   "seq": 33,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙207",
+     "phone": "19063400471",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙208",
+     "phone": "19003175483",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁209",
+     "phone": "19061383883",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1386242,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 934300,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例为了咨询有限公司（虚构）",
+   "uscc": "LNWLDALX1B06C7AJH4",
+   "industry": "智能制造",
+   "lifecycle_status": "active",
+   "seq": 34,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊212",
+     "phone": "19209647733",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 14,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 142817,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例因此科技有限公司（虚构）",
+   "uscc": "P3GNCYNAJM41MR3P9Q",
+   "industry": "数字经济",
+   "lifecycle_status": "at_risk",
+   "seq": 35,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙214",
+     "phone": "19201945204",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1567540,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例那个文化有限公司（虚构）",
+   "uscc": "0K32W0UX8JUX9T5833",
+   "industry": "智能制造",
+   "lifecycle_status": "at_risk",
+   "seq": 36,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲217",
+     "phone": "19213308446",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙218",
+     "phone": "19028391309",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙219",
+     "phone": "19250767673",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 766588,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 1782820,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例发展贸易有限公司（虚构）",
+   "uscc": "H65DTRQ5KAGHK95F5W",
+   "industry": "文化创意",
+   "lifecycle_status": "prospect",
+   "seq": 37,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁222",
+     "phone": "19268200406",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁223",
+     "phone": "19071363816",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 898423,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例自己咨询有限公司（虚构）",
+   "uscc": "7H03DFC86YL8DEDXW7",
+   "industry": "生物医药",
+   "lifecycle_status": "prospect",
+   "seq": 38,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁225",
+     "phone": "19223301644",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁226",
+     "phone": "19236531292",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊227",
+     "phone": "19052636735",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 64805,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例实现科技有限公司（虚构）",
+   "uscc": "L98BD65AWJUHEKBCEJ",
+   "industry": "数字经济",
+   "lifecycle_status": "prospect",
+   "seq": 39,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙229",
+     "phone": "19089508043",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲230",
+     "phone": "19254056271",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊231",
+     "phone": "19098762136",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 13,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 561256,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例工程制造有限公司（虚构）",
+   "uscc": "Q3Q2NUXB126HED67HU",
+   "industry": "数字经济",
+   "lifecycle_status": "at_risk",
+   "seq": 40,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁233",
+     "phone": "19027866887",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙234",
+     "phone": "19047734569",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙235",
+     "phone": "19019941085",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1529536,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例一直制造有限公司（虚构）",
+   "uscc": "XN2TD5N4UT0H14YFXC",
+   "industry": "数字经济",
+   "lifecycle_status": "active",
+   "seq": 41,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁237",
+     "phone": "19240832631",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊238",
+     "phone": "19292641978",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁239",
+     "phone": "19210524373",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 616993,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 1064390,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例一个科技有限公司（虚构）",
+   "uscc": "8H6E1JNRB2PE58Y8L1",
+   "industry": "智能制造",
+   "lifecycle_status": "signing",
+   "seq": 42,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙241",
+     "phone": "19200476794",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲242",
+     "phone": "19270235730",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙243",
+     "phone": "19001302079",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 1419904,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例因此文化有限公司（虚构）",
+   "uscc": "683N1CPEYHU2GDBU8R",
+   "industry": "高端装备",
+   "lifecycle_status": "prospect",
+   "seq": 43,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲245",
+     "phone": "19040957366",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙246",
+     "phone": "19055359165",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 1556118,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例报告物流有限公司（虚构）",
+   "uscc": "NFHB27LL64M5HBRKN2",
+   "industry": "绿色低碳",
+   "lifecycle_status": "signing",
+   "seq": 44,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙249",
+     "phone": "19212235014",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊250",
+     "phone": "19011407877",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 13,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 1679368,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 1897276,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例根据制造有限公司（虚构）",
+   "uscc": "K05CELRUHNBA5CFJ4B",
+   "industry": "文化创意",
+   "lifecycle_status": "churned",
+   "seq": 45,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊253",
+     "phone": "19032939198",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊254",
+     "phone": "19031649329",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙255",
+     "phone": "19225592250",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 18,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 1801479,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例学生制造有限公司（虚构）",
+   "uscc": "ET3YCAEFCPH2BNH8WL",
+   "industry": "文化创意",
+   "lifecycle_status": "churned",
+   "seq": 46,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙258",
+     "phone": "19047596597",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙259",
+     "phone": "19038582228",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙260",
+     "phone": "19274537524",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1204021,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 427439,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例出来咨询有限公司（虚构）",
+   "uscc": "7R5KJ8REAHWNN9WY18",
+   "industry": "生物医药",
+   "lifecycle_status": "at_risk",
+   "seq": 47,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙262",
+     "phone": "19050857975",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "quarterly",
+     "amount_cents": 1168589,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1967352,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例下载贸易有限公司（虚构）",
+   "uscc": "G8PH8Y5592QJEBA16G",
+   "industry": "高端装备",
+   "lifecycle_status": "signing",
+   "seq": 48,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙264",
+     "phone": "19253632417",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲265",
+     "phone": "19264676845",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊266",
+     "phone": "19064559252",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1265765,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 137800,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例完成制造有限公司（虚构）",
+   "uscc": "Y56956XQMK4C6XL5C1",
+   "industry": "高端装备",
+   "lifecycle_status": "active",
+   "seq": 49,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙268",
+     "phone": "19046754874",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊269",
+     "phone": "19230940012",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1999626,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1234291,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例最新制造有限公司（虚构）",
+   "uscc": "GX0L8U41N6YT85R1TP",
+   "industry": "集成电路",
+   "lifecycle_status": "active",
+   "seq": 50,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊272",
+     "phone": "19076470977",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊273",
+     "phone": "19055089938",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 846180,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 419731,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例很多贸易有限公司（虚构）",
+   "uscc": "6X13K0DEPDGCDCL216",
+   "industry": "数字经济",
+   "lifecycle_status": "churned",
+   "seq": 51,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲276",
+     "phone": "19047384434",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙277",
+     "phone": "19211299698",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 19,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 525866,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例内容贸易有限公司（虚构）",
+   "uscc": "7H7P499CFEPAB44UKR",
+   "industry": "生物医药",
+   "lifecycle_status": "active",
+   "seq": 52,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊280",
+     "phone": "19077881186",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 746154,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1353949,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例电脑科技有限公司（虚构）",
+   "uscc": "C0224J5PTTD1E6JHM2",
+   "industry": "现代农业",
+   "lifecycle_status": "at_risk",
+   "seq": 53,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙282",
+     "phone": "19029807126",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲283",
+     "phone": "19060786525",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊284",
+     "phone": "19258107801",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 6,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 1868625,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例处理科技有限公司（虚构）",
+   "uscc": "BR0U73XL8BX620M272",
+   "industry": "数字经济",
+   "lifecycle_status": "at_risk",
+   "seq": 54,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙286",
+     "phone": "19009983493",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 1285469,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1883258,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例运行科技有限公司（虚构）",
+   "uscc": "FJ3Y8DETLYXQLETXPT",
+   "industry": "智能制造",
+   "lifecycle_status": "signing",
+   "seq": 55,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙289",
+     "phone": "19244190210",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 336492,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例专业咨询有限公司（虚构）",
+   "uscc": "8D98NFK85WBM0PRRX9",
+   "industry": "数字经济",
+   "lifecycle_status": "churned",
+   "seq": 56,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁292",
+     "phone": "19210647733",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙293",
+     "phone": "19073312422",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙294",
+     "phone": "19200296128",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 352178,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 1885978,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例浏览咨询有限公司（虚构）",
+   "uscc": "8RQB0GX5K1J51658R0",
+   "industry": "生物医药",
+   "lifecycle_status": "active",
+   "seq": 57,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙297",
+     "phone": "19251016285",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙298",
+     "phone": "19013163303",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲299",
+     "phone": "19093149302",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 1887092,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例浏览文化有限公司（虚构）",
+   "uscc": "6LGH1DH2A7TJH7GAC1",
+   "industry": "现代农业",
+   "lifecycle_status": "signing",
+   "seq": 58,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙301",
+     "phone": "19060179307",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁302",
+     "phone": "19056078721",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁303",
+     "phone": "19031453593",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 6,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 574759,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 776682,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例已经咨询有限公司（虚构）",
+   "uscc": "JAA1DHB27NLKFCP7N8",
+   "industry": "文化创意",
+   "lifecycle_status": "active",
+   "seq": 59,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁306",
+     "phone": "19283700939",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 148017,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 697585,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例产品咨询有限公司（虚构）",
+   "uscc": "RN3TED9APFQ2ME9RNL",
+   "industry": "生物医药",
+   "lifecycle_status": "prospect",
+   "seq": 60,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙308",
+     "phone": "19253934666",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲309",
+     "phone": "19022223556",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙310",
+     "phone": "19015489933",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 323356,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 720132,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例这么咨询有限公司（虚构）",
+   "uscc": "KUMT9NGDNGX2X5YJLQ",
+   "industry": "新材料",
+   "lifecycle_status": "active",
+   "seq": 61,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊312",
+     "phone": "19086902462",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙313",
+     "phone": "19080637024",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1115531,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例同时咨询有限公司（虚构）",
+   "uscc": "4K8YDYTB6JJDY83CUD",
+   "industry": "智能制造",
+   "lifecycle_status": "prospect",
+   "seq": 62,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙315",
+     "phone": "19242745729",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲316",
+     "phone": "19267080242",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲317",
+     "phone": "19026880009",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 19,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 852419,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例作为贸易有限公司（虚构）",
+   "uscc": "Y0G3CTNUBYH28YB225",
+   "industry": "现代农业",
+   "lifecycle_status": "churned",
+   "seq": 63,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙319",
+     "phone": "19044420913",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙320",
+     "phone": "19222753695",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲321",
+     "phone": "19016826260",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 3,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 1710761,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 419851,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例今天制造有限公司（虚构）",
+   "uscc": "PAD3QQYUDLXWCL0WUF",
+   "industry": "绿色低碳",
+   "lifecycle_status": "signing",
+   "seq": 64,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁324",
+     "phone": "19074681342",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁325",
+     "phone": "19249173356",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙326",
+     "phone": "19051668672",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 326227,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例出来咨询有限公司（虚构）",
+   "uscc": "E1CYX08WRKHLEMJDK5",
+   "industry": "绿色低碳",
+   "lifecycle_status": "prospect",
+   "seq": 65,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊329",
+     "phone": "19092276561",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲330",
+     "phone": "19076217176",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 382652,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 782463,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例正在科技有限公司（虚构）",
+   "uscc": "MAH3X6RU4GPQUQKMTL",
+   "industry": "高端装备",
+   "lifecycle_status": "churned",
+   "seq": 66,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲332",
+     "phone": "19002149692",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙333",
+     "phone": "19296569992",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1558407,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "monthly",
+     "amount_cents": 1211488,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例什么文化有限公司（虚构）",
+   "uscc": "9YBFPELDD4AL7GEDH1",
+   "industry": "新材料",
+   "lifecycle_status": "at_risk",
+   "seq": 67,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙335",
+     "phone": "19004640012",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊336",
+     "phone": "19053216523",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 18,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 466599,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 910681,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例搜索科技有限公司（虚构）",
+   "uscc": "1XRMDKRMCAAYEFURPL",
+   "industry": "现代服务",
+   "lifecycle_status": "active",
+   "seq": 68,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁338",
+     "phone": "19215142986",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 196570,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例新闻物流有限公司（虚构）",
+   "uscc": "RGG3BB6FXRGXG3HWD5",
+   "industry": "高端装备",
+   "lifecycle_status": "signing",
+   "seq": 69,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲340",
+     "phone": "19289806821",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊341",
+     "phone": "19065767854",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁342",
+     "phone": "19096508751",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 740758,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例阅读文化有限公司（虚构）",
+   "uscc": "Y7JWA91M383Y1T56MT",
+   "industry": "高端装备",
+   "lifecycle_status": "active",
+   "seq": 70,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙345",
+     "phone": "19298108576",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 7,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1393387,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例如何制造有限公司（虚构）",
+   "uscc": "XLDMXBPTDWHU78EY7E",
+   "industry": "现代服务",
+   "lifecycle_status": "active",
+   "seq": 71,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙348",
+     "phone": "19222490693",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊349",
+     "phone": "19023441613",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲350",
+     "phone": "19267254870",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 102769,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 232257,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例没有文化有限公司（虚构）",
+   "uscc": "Y028LT24FGHKFKU7WG",
+   "industry": "高端装备",
+   "lifecycle_status": "prospect",
+   "seq": 72,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲352",
+     "phone": "19015819090",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 14,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "yearly",
+     "amount_cents": 1983725,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例全部咨询有限公司（虚构）",
+   "uscc": "JUBC5B9H6MHAY8XGT7",
+   "industry": "新材料",
+   "lifecycle_status": "churned",
+   "seq": 73,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁355",
+     "phone": "19278373769",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙356",
+     "phone": "19213127344",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 18,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 591773,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 546035,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例市场科技有限公司（虚构）",
+   "uscc": "XJEJE1YWJGG2P2WG4C",
+   "industry": "文化创意",
+   "lifecycle_status": "at_risk",
+   "seq": 74,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁358",
+     "phone": "19064527495",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁359",
+     "phone": "19096626841",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 1,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 639212,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 1885817,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例精华制造有限公司（虚构）",
+   "uscc": "BHUJN9MG9JKUDNRP6D",
+   "industry": "文化创意",
+   "lifecycle_status": "active",
+   "seq": 75,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁362",
+     "phone": "19212534441",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁363",
+     "phone": "19085861568",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 6,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 698997,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 440354,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例怎么文化有限公司（虚构）",
+   "uscc": "E8D4LMQN9D4UBCQNJ8",
+   "industry": "生物医药",
+   "lifecycle_status": "prospect",
+   "seq": 76,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊366",
+     "phone": "19238485835",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊367",
+     "phone": "19020676007",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1587961,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例国内科技有限公司（虚构）",
+   "uscc": "H56E8BWEDTL2APL0HW",
+   "industry": "现代农业",
+   "lifecycle_status": "prospect",
+   "seq": 77,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙369",
+     "phone": "19033310788",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 736436,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 722501,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例用户贸易有限公司（虚构）",
+   "uscc": "YD8FAF5BHWB51Q55CR",
+   "industry": "绿色低碳",
+   "lifecycle_status": "at_risk",
+   "seq": 78,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊371",
+     "phone": "19025140244",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲372",
+     "phone": "19215325570",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲373",
+     "phone": "19258279634",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 555545,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 794730,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例他的物流有限公司（虚构）",
+   "uscc": "WN8LX9THL8WUGMP0KW",
+   "industry": "生物医药",
+   "lifecycle_status": "prospect",
+   "seq": 79,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁375",
+     "phone": "19217183591",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙376",
+     "phone": "19299774124",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙377",
+     "phone": "19092592874",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 19,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 3,
+     "payment_method": "quarterly",
+     "amount_cents": 467631,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例软件文化有限公司（虚构）",
+   "uscc": "5BWYEA3CMNGKE36XNK",
+   "industry": "智能制造",
+   "lifecycle_status": "churned",
+   "seq": 80,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁380",
+     "phone": "19240530154",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲381",
+     "phone": "19044268776",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲382",
+     "phone": "19064723305",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 251922,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 1764813,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例政府咨询有限公司（虚构）",
+   "uscc": "QH4QUTM41X3FFRW13N",
+   "industry": "文化创意",
+   "lifecycle_status": "signing",
+   "seq": 81,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙384",
+     "phone": "19007698720",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲385",
+     "phone": "19083151725",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 7,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "quarterly",
+     "amount_cents": 1999577,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例合作制造有限公司（虚构）",
+   "uscc": "K1PPL66NX7B4MQHE82",
+   "industry": "生物医药",
+   "lifecycle_status": "churned",
+   "seq": 82,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲388",
+     "phone": "19255131444",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁389",
+     "phone": "19228555250",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲390",
+     "phone": "19285541400",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 12,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 13,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 421000,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例一定咨询有限公司（虚构）",
+   "uscc": "QLBRNT6TMJ2UR8JQAL",
+   "industry": "文化创意",
+   "lifecycle_status": "signing",
+   "seq": 83,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲393",
+     "phone": "19035487755",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 10,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 1637366,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例首页科技有限公司（虚构）",
+   "uscc": "7ATNDRC35JDQL2EEUH",
+   "industry": "绿色低碳",
+   "lifecycle_status": "signing",
+   "seq": 84,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙396",
+     "phone": "19080576284",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊397",
+     "phone": "19213031351",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊398",
+     "phone": "19216549494",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 3,
+     "payment_method": "quarterly",
+     "amount_cents": 1902883,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1031360,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例关系贸易有限公司（虚构）",
+   "uscc": "UY7HE81Q3AP6UDYR3E",
+   "industry": "新材料",
+   "lifecycle_status": "signing",
+   "seq": 85,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲400",
+     "phone": "19281861221",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲401",
+     "phone": "19083250080",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 3,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 4,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 3,
+     "payment_method": "monthly",
+     "amount_cents": 477281,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例你的文化有限公司（虚构）",
+   "uscc": "9MTEBB85DFN4PJLNLJ",
+   "industry": "数字经济",
+   "lifecycle_status": "churned",
+   "seq": 86,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲404",
+     "phone": "19259714643",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙405",
+     "phone": "19297222043",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 7,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 6,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 8,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1288000,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1031209,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例必须制造有限公司（虚构）",
+   "uscc": "JBMXHRYXR4G88Y47R5",
+   "industry": "集成电路",
+   "lifecycle_status": "churned",
+   "seq": 87,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲408",
+     "phone": "19054779524",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙409",
+     "phone": "19018971256",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 11,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1938837,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例来自贸易有限公司（虚构）",
+   "uscc": "RHEEDXL1KJAWKPNWX4",
+   "industry": "数字经济",
+   "lifecycle_status": "active",
+   "seq": 88,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲411",
+     "phone": "19278835798",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲412",
+     "phone": "19268073863",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙413",
+     "phone": "19046363320",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 103196,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例表示物流有限公司（虚构）",
+   "uscc": "WXQ3TYU0RQKQ20U11K",
+   "industry": "新材料",
+   "lifecycle_status": "active",
+   "seq": 89,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁415",
+     "phone": "19069303396",
+     "title": "市场经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 17,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 12,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "open_desk",
+     "term_months": 6,
+     "payment_method": "monthly",
+     "amount_cents": 1114924,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例人员文化有限公司（虚构）",
+   "uscc": "W36FRTNHLEUKD2JCKY",
+   "industry": "高端装备",
+   "lifecycle_status": "active",
+   "seq": 90,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙417",
+     "phone": "19266914820",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 19,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 20,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 491929,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 821279,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例的是文化有限公司（虚构）",
+   "uscc": "MF29XPW6NG4EQT9XQD",
+   "industry": "文化创意",
+   "lifecycle_status": "churned",
+   "seq": 91,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁420",
+     "phone": "19039147501",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 472978,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 1621545,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例有关咨询有限公司（虚构）",
+   "uscc": "UE1D38Y693XYN0B6JY",
+   "industry": "现代服务",
+   "lifecycle_status": "at_risk",
+   "seq": 92,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙422",
+     "phone": "19226655689",
+     "title": "总经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁423",
+     "phone": "19272868343",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 5,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 4,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "quarterly",
+     "amount_cents": 1327159,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例一定科技有限公司（虚构）",
+   "uscc": "X8AT0BE18E6KXPX3HQ",
+   "industry": "集成电路",
+   "lifecycle_status": "prospect",
+   "seq": 93,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试甲425",
+     "phone": "19005330279",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊426",
+     "phone": "19231812843",
+     "title": "行政专员",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙427",
+     "phone": "19049315133",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 5,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1388716,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例的人物流有限公司（虚构）",
+   "uscc": "9N1EEW7EJT102CFNGK",
+   "industry": "智能制造",
+   "lifecycle_status": "churned",
+   "seq": 94,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丁429",
+     "phone": "19222893665",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙430",
+     "phone": "19027326725",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁431",
+     "phone": "19287104325",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 13,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 24,
+     "payment_method": "quarterly",
+     "amount_cents": 474980,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例方面贸易有限公司（虚构）",
+   "uscc": "2X1MAH8J5N7GLWD0KR",
+   "industry": "新材料",
+   "lifecycle_status": "at_risk",
+   "seq": 95,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊433",
+     "phone": "19094348735",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 15,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 11,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 16,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 758232,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 1954960,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例音乐咨询有限公司（虚构）",
+   "uscc": "H935ED957NBYUQ4Y3B",
+   "industry": "现代农业",
+   "lifecycle_status": "churned",
+   "seq": 96,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙436",
+     "phone": "19296414184",
+     "title": "办公室主任",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 18,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 10,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 1564402,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "shared_space",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 979609,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例环境物流有限公司（虚构）",
+   "uscc": "BEH5DXG3BPBLNB7M7T",
+   "industry": "高端装备",
+   "lifecycle_status": "active",
+   "seq": 97,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试丙438",
+     "phone": "19206637812",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试戊439",
+     "phone": "19034855855",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试乙440",
+     "phone": "19218261676",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 2,
+     "rooms": [
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 7,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 8,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 935369,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 24,
+     "payment_method": "yearly",
+     "amount_cents": 523164,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例只要制造有限公司（虚构）",
+   "uscc": "R78Y233FA7ENEJDAJB",
+   "industry": "文化创意",
+   "lifecycle_status": "active",
+   "seq": 98,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙442",
+     "phone": "19286130650",
+     "title": "总经理",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙443",
+     "phone": "19226304434",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲444",
+     "phone": "19200657235",
+     "title": "市场经理",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 6,
+     "rooms": [
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 2,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 3,
+       "count_rentable": true
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 9,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "gold",
+     "space_type": "open_desk",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 874349,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例中国文化有限公司（虚构）",
+   "uscc": "WEDLENTXR1QM6D3362",
+   "industry": "集成电路",
+   "lifecycle_status": "active",
+   "seq": 99,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试戊446",
+     "phone": "19259704523",
+     "title": "行政专员",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丁447",
+     "phone": "19243431878",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 9,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 9,
+       "count_rentable": true
+      },
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "platinum",
+     "space_type": "private_office",
+     "term_months": 12,
+     "payment_method": "monthly",
+     "amount_cents": 822424,
+     "run_id": "run-20261129"
+    },
+    {
+     "membership_tier": "gold",
+     "space_type": "private_office",
+     "term_months": 6,
+     "payment_method": "yearly",
+     "amount_cents": 300171,
+     "run_id": "run-20261129"
+    }
+   ]
+  },
+  {
+   "name": "示例文件文化有限公司（虚构）",
+   "uscc": "C5FTL03WAU7TCHC3WC",
+   "industry": "智能制造",
+   "lifecycle_status": "at_risk",
+   "seq": 100,
+   "run_id": "run-20261129",
+   "contacts": [
+    {
+     "name": "测试乙449",
+     "phone": "19283400596",
+     "title": "采购总监",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试甲450",
+     "phone": "19071730316",
+     "title": "采购总监",
+     "is_decision_maker": false,
+     "run_id": "run-20261129"
+    },
+    {
+     "name": "测试丙451",
+     "phone": "19263983794",
+     "title": "办公室主任",
+     "is_decision_maker": true,
+     "run_id": "run-20261129"
+    }
+   ],
+   "floors": [
+    {
+     "floor_no": 13,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 5,
+       "count_rentable": true
+      },
+      {
+       "room_type": "open_desk",
+       "label": "开放工位区",
+       "workstation_count": 2,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    },
+    {
+     "floor_no": 14,
+     "rooms": [
+      {
+       "room_type": "shared_space",
+       "label": "共享空间",
+       "workstation_count": 0,
+       "count_rentable": false
+      },
+      {
+       "room_type": "private_office",
+       "label": "独立办公室",
+       "workstation_count": 3,
+       "count_rentable": true
+      }
+     ],
+     "run_id": "run-20261129"
+    }
+   ],
+   "pricing_rules": [
+    {
+     "membership_tier": "standard",
+     "space_type": "shared_space",
+     "term_months": 12,
+     "payment_method": "yearly",
+     "amount_cents": 1348254,
+     "run_id": "run-20261129"
+    }
+   ]
+  }
+ ]
+}
