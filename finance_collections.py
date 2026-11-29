@@ -27,6 +27,8 @@ import re
 import unittest
 import zipfile
 import xml.etree.ElementTree as ET
+import hashlib
+import threading
 from fractions import Fraction
 from pathlib import Path
 
@@ -304,32 +306,36 @@ def compute_report(installments, writeoffs, period, group_by="month", rep_scope=
 # ---------------------------------------------------------------------------
 
 class CacheStore:
-    """内存模拟 Redis：get/set(带 TTL)/invalidate_all。"""
+    """内存模拟 Redis：get/set(带 TTL)/invalidate_all，线程安全（Lock 保护）。"""
     def __init__(self):
         self._store = {}
         self._now = 0.0  # 可注入时钟，便于测试
+        self._lock = threading.Lock()
 
     def _tick(self):
         import time
         self._now = time.time()
 
     def get(self, key):
-        self._tick()
-        item = self._store.get(key)
-        if not item:
-            return None
-        value, ts = item
-        if self._now - ts > CACHE_TTL_SECONDS:
-            del self._store[key]
-            return None
-        return value
+        with self._lock:
+            self._tick()
+            item = self._store.get(key)
+            if not item:
+                return None
+            value, ts = item
+            if self._now - ts > CACHE_TTL_SECONDS:
+                del self._store[key]
+                return None
+            return value
 
     def set(self, key, value):
-        self._tick()
-        self._store[key] = (value, self._now)
+        with self._lock:
+            self._tick()
+            self._store[key] = (value, self._now)
 
     def invalidate_all(self):
-        self._store.clear()
+        with self._lock:
+            self._store.clear()
 
 
 _CACHE = CacheStore()
@@ -352,7 +358,7 @@ def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     _validate_inputs(installments, period, rep_scope)
     scoped = _scope_installments(installments, rep_scope=rep_scope)
     org_id = scoped[0]["org_id"] if scoped else "none"
-    wo_sig = "%d:%d" % (len(writeoffs), sum(int(w["amount"]) for w in writeoffs))
+    wo_sig = hashlib.sha1(repr(sorted((w["id"], w["installment_id"], int(w["amount"]), w["date"]) for w in writeoffs)).encode()).hexdigest()[:12]
     key = "metrics:%s:%s:%s:%s" % (org_id, period, rep_scope or "all", wo_sig)
     cached = _CACHE.get(key)
     if cached is not None:
