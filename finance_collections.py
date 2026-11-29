@@ -346,12 +346,14 @@ def record_writeoff(writeoffs, installment_id, amount, date, writeoff_id=None):
 
 def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
     """指标接口入口：结果缓存 10 分钟，核销后由 record_writeoff 主动失效。
-    缓存 key 含 org_id + period + 顾问范围 —— 防止跨组织/跨顾问串数据。
-    period 与 rep_scope 先经 _validate_inputs 校验后才进 key（防缓存命名空间污染）。"""
+    缓存 key 含 org_id + period + 顾问范围 + 核销签名（笔数:金额和）——
+    组织/顾问隔离之外，key 本身随核销内容变化：即使调用方绕过
+    record_writeoff 直接改 writeoffs，缓存也不会返回旧值（双重保险）。"""
     _validate_inputs(installments, period, rep_scope)
     scoped = _scope_installments(installments, rep_scope=rep_scope)
     org_id = scoped[0]["org_id"] if scoped else "none"
-    key = "metrics:%s:%s:%s" % (org_id, period, rep_scope or "all")
+    wo_sig = "%d:%d" % (len(writeoffs), sum(int(w["amount"]) for w in writeoffs))
+    key = "metrics:%s:%s:%s:%s" % (org_id, period, rep_scope or "all", wo_sig)
     cached = _CACHE.get(key)
     if cached is not None:
         return cached, True

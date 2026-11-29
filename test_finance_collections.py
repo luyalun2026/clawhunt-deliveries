@@ -178,6 +178,20 @@ class TestAC4CacheInvalidation(Base):
         c_jun = fc.compute_criteria(inst, wo, "2026-06")
         self.assertEqual(c_jun["received"], 450000)
 
+    def test_cache_key_tracks_writeoff_content(self):
+        # 直接向 writeoffs 追加核销（绕过 record_writeoff）→ key 随内容变化，不返回旧值
+        inst = [dict(x) for x in self.inst]
+        wo = [dict(x) for x in self.wo]
+        fc._CACHE.invalidate_all()
+        m1, c1 = fc.compute_metrics_cached(inst, wo, "2026-07")
+        self.assertFalse(c1)
+        m1b, c1b = fc.compute_metrics_cached(inst, wo, "2026-07")
+        self.assertTrue(c1b)
+        wo.append({"id": "wXX", "installment_id": "i09", "amount": 7000, "date": "2026-07-05"})
+        m2, c2 = fc.compute_metrics_cached(inst, wo, "2026-07")
+        self.assertFalse(c2)  # key 含核销签名 → 未命中
+        self.assertEqual(m2["received"], m1["received"] + 7000)
+
 
 class TestXlsxExport(Base):
     def test_export_xlsx_is_valid_ooxml(self):
