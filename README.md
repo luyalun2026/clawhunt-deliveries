@@ -1,41 +1,36 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 工单 #2960 · S2-IAM-007 TOTP 登录校验、防重放与一次性恢复码
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+服务层实现（SQLAlchemy 2 + pytest + freezegun 控时）。三接口行为与工单描述逐字对齐；令牌签发函数以可验签的最小 HMAC-JWT 桩提供（S2-INFRA 依赖以桩先行，对接点见 README）。测试数据全部虚构。
 
-## 验收标准逐条对应
+## 一、验收标准逐条对照（pytest 实跑，17 passed）
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 验收标准 | 实现 | 验证方式 |
+|---|---|---|
+| 1. 同一 TOTP 码第二次提交返回 401 | `last_used_step` 比较：命中步 ≤ 已用步即拒绝（replay） | tests/test_ac1_replay.py：同码二次提交拒绝 + auth_events 落 totp_fail(replay)；下一时间步新码正常通过 |
+| 2. 偏差 30 秒的码通过、偏差 90 秒的码失败（freezegun） | ±1 时间步窗口（±30s）扫描 3 个候选步 | tests/test_ac2_drift.py：freezegun 固定时钟，-1 步 / +1 步通过，-3 步 / +2 步失败 |
+| 3. 恢复码用过一次再 用 401；regenerate 后旧码全部失效 | 一次性恢复码（sha256 哈希落库，明文仅生成时返回一次） | tests/test_ac3_recovery.py：复用 401；regenerate 后逐条旧码 401、新码可用；regenerate 无当前 TOTP 码时 401 |
+| 4. 同一 challenge 第 6 次尝试 401 且已作废 | attempts≥5 即置 voided，并计入账号失败计数 | tests/test_ac4_challenge.py：5 次错误后第 6 次（含正确码）拒绝，voided=1、fails≥5 |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+## 二、接口清单
 
-## 算法要点
+- `POST /api/iam/auth/totp/verify {challenge_id, code}`：challenge 存在性 → TTL（过期 401 且作废）→ 尝试计数（第 6 次 401 并作废 challenge）→ TOTP ±1 步校验 → last_used_step 防重放 → 签发令牌（amr=["pwd","otp"]）。auth_events 记 totp_success / totp_fail。
+- `POST /api/iam/auth/recovery/verify {challenge_id, recovery_code}`：格式校验（xxxx-xxxx，去 0/O/1/l/I）→ 常数时间哈希比较 → 写 used_at → 剩余 <3 时响应带 `recovery_codes_low=true`。auth_events 记 recovery_used。
+- `POST /api/iam/me/recovery-codes/regenerate`：需当前 TOTP 码（先走 TOTP 校验路径）；成功后旧码物理删除、生成 10 个新码，新码仅本次响应返回。
 
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
+## 三、边界与取舍
 
-## 运行
+- 格式非法码与错误码同等处理：401、计 challenge 尝试与账号失败（README 说明，测试断言）。
+- challenge 过期（TTL 120s）后即使给正确码也 401（challenge_invalid）。
+- 恢复码库中只存哈希（sha256）；明文不落库（test_recovery_plaintext_not_stored 断言）。
+- user_recovery_codes 表含 user_id / code_hash / used_at；迁移在本单为桩形态（内存 SQLite 建模），合入 S2-INFRA 骨架时以 Alembic autogenerate 落地（对接点）。
+
+## 四、复现
 
 ```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+git clone --branch 2960 https://github.com/luyalun2026/clawhunt-deliveries.git
+cd clawhunt-deliveries
+python -m pytest tests -q            # 见 outputs/run-report.md 实测汇总（17 passed）
+python verify.py                     # 重新生成 outputs/
 ```
 
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
+依赖：sqlalchemy、pytest、freezegun。`outputs/verify.json` 由 pytest junit 自动提取（17 passed / 0 failed / all_groups_passed=true），无手写数字。
