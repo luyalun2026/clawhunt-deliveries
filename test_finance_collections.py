@@ -61,11 +61,43 @@ class TestAC1HandComputed(Base):
         self.assertEqual(sum(c["aging_amount"].values()), c["overdue_amount"])
 
     def test_group_sums_equal_total(self):
-        """分组行合计必须等于汇总（口径一致性的第二重验证）。"""
+        """分组行合计必须等于汇总（口径一致性的第二重验证：应收与实收都验）。"""
         for key in ("sales_rep", "floor", "fee_type"):
             report = fc.compute_report(self.inst, self.wo, "2026-06", key)
             self.assertEqual(sum(r["receivable"] for r in report["rows"]),
                              report["totals"]["receivable"])
+            self.assertEqual(sum(r["received"] for r in report["rows"]),
+                             report["totals"]["received"])
+
+
+class TestRepScopeAndCacheKey(Base):
+    """S2-IAM 对接点：招商顾问只能查本人数据；缓存 key 含 org/期间/范围。"""
+
+    def test_rep_scope_filters_data(self):
+        m, _ = fc.compute_metrics_cached(self.inst, self.wo, "2026-06",
+                                         rep_scope="张顾问")
+        # 张顾问 6 月应收 = i01 100000 + i02 80000 + i09 35000 = 215000
+        self.assertEqual(m["receivable"], 215000)
+        # 张顾问 6 月实收 = w01+w02 = 180000（i09 未核销）
+        self.assertEqual(m["received"], 180000)
+        # 其他人（如赵顾问）数值不同 → 范围过滤真实生效
+        m2, _ = fc.compute_metrics_cached(self.inst, self.wo, "2026-06",
+                                          rep_scope="赵顾问")
+        self.assertEqual(m2["receivable"], 165000)
+        self.assertNotEqual(m["receivable"], m2["receivable"])
+
+    def test_cache_key_per_scope(self):
+        fc._CACHE.invalidate_all()
+        fc.compute_metrics_cached(self.inst, self.wo, "2026-06", rep_scope="张顾问")
+        fc.compute_metrics_cached(self.inst, self.wo, "2026-06", rep_scope="赵顾问")
+        # 同 key 二次命中；不同 key 各自独立，不互相污染
+        _, hit_z = fc.compute_metrics_cached(self.inst, self.wo, "2026-06",
+                                             rep_scope="张顾问")
+        _, hit_v = fc.compute_metrics_cached(self.inst, self.wo, "2026-06",
+                                             rep_scope="赵顾问")
+        self.assertTrue(hit_z and hit_v)
+        _, hit_all = fc.compute_metrics_cached(self.inst, self.wo, "2026-06")
+        self.assertFalse(hit_all)  # "all" 范围是独立 key，未被范围查询污染
 
 
 class TestAC2Exclusions(Base):

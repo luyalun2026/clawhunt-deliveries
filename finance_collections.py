@@ -172,6 +172,10 @@ def compute_criteria(installments, writeoffs, period):
     - 账龄       = 逾期分期按「期末 - 到期日」分桶：1-30 / 31-60 / 61-90 / 90 天以上
     """
     first, last = period_bounds(period)
+    # 实收按「分期归属」过滤：只统计属于当前集合内分期的核销
+    # （全量集合=全部核销；分组/顾问范围集合=该范围分期的核销），
+    # 保证分组行实收合计 = 汇总实收，口径不漂移。
+    inst_ids = {it["id"] for it in installments}
     receivable = 0
     settled_in_period = 0
     deposit_due = 0
@@ -180,7 +184,8 @@ def compute_criteria(installments, writeoffs, period):
     aging = {"1-30": 0, "31-60": 0, "61-90": 0, "90+": 0}
     aging_count = {"1-30": 0, "31-60": 0, "61-90": 0, "90+": 0}
     received = sum(w["amount"] for w in writeoffs
-                   if first.isoformat() <= w["date"] <= last.isoformat())
+                   if w["installment_id"] in inst_ids
+                   and first.isoformat() <= w["date"] <= last.isoformat())
     buckets = [("1-30", 1, 30), ("31-60", 31, 60), ("61-90", 61, 90), ("90+", 91, 10**9)]
 
     for it in installments:
@@ -229,8 +234,10 @@ def group_by_key(installments, writeoffs, period, key_field):
     """报表分组：与指标共用 compute_criteria 的口径，仅换分组维度。
     分组行内的五项指标同样来自 compute_criteria（按组过滤后重算）。"""
     rows = []
+    # 分组键含押金分期（押金单列为独立行，其核销计入该行实收，保证行合计=汇总）；
+    # waived/cancelled 无核销、不计应收，不产生分组行。
     keys = sorted({it[key_field] for it in installments
-                   if not it["is_deposit"] and it["status"] not in ("waived", "cancelled")})
+                   if it["status"] not in ("waived", "cancelled")})
     for k in keys:
         sub_i = [it for it in installments if it[key_field] == k]
         c = compute_criteria(sub_i, writeoffs, period)
@@ -242,15 +249,28 @@ def group_by_key(installments, writeoffs, period, key_field):
     return rows
 
 
-def compute_report(installments, writeoffs, period, group_by="month"):
-    c = compute_criteria(installments, writeoffs, period)
+def _scope_installments(installments, rep_scope=None, org_id=None):
+    """数据范围过滤（S2-IAM 对接点）：招商顾问只能查本人数据。
+    真实部署由 IAM 中间件注入 current_rep/org_id 后在此入口收窄集合；
+    口径函数本身不动。"""
+    rows = installments
+    if org_id:
+        rows = [it for it in rows if it.get("org_id") == org_id]
+    if rep_scope:
+        rows = [it for it in rows if it["sales_rep"] == rep_scope]
+    return rows
+
+
+def compute_report(installments, writeoffs, period, group_by="month", rep_scope=None):
+    scoped = _scope_installments(installments, rep_scope=rep_scope)
+    c = compute_criteria(scoped, writeoffs, period)
     if group_by == "month":
         rows = [{"month": period, **{k: (float(v) if k == "collection_rate" else v)
-                 for k, v in compute_criteria(installments, writeoffs, period).items()
+                 for k, v in compute_criteria(scoped, writeoffs, period).items()
                  if k in ("receivable", "received", "collection_rate",
                           "overdue_amount", "overdue_count")}}]
     else:
-        rows = group_by_key(installments, writeoffs, period, group_by)
+        rows = group_by_key(scoped, writeoffs, period, group_by)
     return {
         "period": period,
         "group_by": group_by,
@@ -311,13 +331,16 @@ def record_writeoff(writeoffs, installment_id, amount, date, writeoff_id=None):
     return writeoff_id
 
 
-def compute_metrics_cached(installments, writeoffs, period):
-    """指标接口入口：结果缓存 10 分钟，核销后由 record_writeoff 主动失效。"""
-    key = "metrics:%s" % period
+def compute_metrics_cached(installments, writeoffs, period, rep_scope=None):
+    """指标接口入口：结果缓存 10 分钟，核销后由 record_writeoff 主动失效。
+    缓存 key 含 org_id + period + 顾问范围 —— 防止跨组织/跨顾问串数据。"""
+    scoped = _scope_installments(installments, rep_scope=rep_scope)
+    org_id = scoped[0]["org_id"] if scoped else "none"
+    key = "metrics:%s:%s:%s" % (org_id, period, rep_scope or "all")
     cached = _CACHE.get(key)
     if cached is not None:
         return cached, True
-    c = compute_criteria(installments, writeoffs, period)
+    c = compute_criteria(scoped, writeoffs, period)
     result = {
         "period": period,
         "receivable": c["receivable"], "received": c["received"],

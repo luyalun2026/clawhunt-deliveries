@@ -2,7 +2,7 @@ test_aging_buckets (test_finance_collections.TestAC1HandComputed.test_aging_buck
 test_counts (test_finance_collections.TestAC1HandComputed.test_counts) ... ok
 test_five_metrics_match_expected_table (test_finance_collections.TestAC1HandComputed.test_five_metrics_match_expected_table) ... ok
 test_group_sums_equal_total (test_finance_collections.TestAC1HandComputed.test_group_sums_equal_total)
-分组行合计必须等于汇总（口径一致性的第二重验证）。 ... ok
+分组行合计必须等于汇总（口径一致性的第二重验证：应收与实收都验）。 ... ok
 test_waived_cancelled_deposit_excluded_from_rate (test_finance_collections.TestAC2Exclusions.test_waived_cancelled_deposit_excluded_from_rate) ... ok
 test_waived_cancelled_never_overdue (test_finance_collections.TestAC2Exclusions.test_waived_cancelled_never_overdue)
 waived/cancelled 分期不得出现在逾期与账龄。 ... ok
@@ -10,12 +10,14 @@ test_criteria_is_single_source (test_finance_collections.TestAC3Consistency.test
 报表与指标都由 compute_criteria 取数 —— 源码级断言（禁止两套算法）。 ... ok
 test_metrics_equal_report_same_period (test_finance_collections.TestAC3Consistency.test_metrics_equal_report_same_period) ... ok
 test_writeoff_invalidates_cache_and_updates_metrics (test_finance_collections.TestAC4CacheInvalidation.test_writeoff_invalidates_cache_and_updates_metrics) ... ok
+test_cache_key_per_scope (test_finance_collections.TestRepScopeAndCacheKey.test_cache_key_per_scope) ... ok
+test_rep_scope_filters_data (test_finance_collections.TestRepScopeAndCacheKey.test_rep_scope_filters_data) ... ok
 test_export_xlsx_is_valid_ooxml (test_finance_collections.TestXlsxExport.test_export_xlsx_is_valid_ooxml) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.013s
+Ran 12 tests in 0.014s
 
 OK
 
-Ran 10 tests
+Ran 12 tests
 OK
