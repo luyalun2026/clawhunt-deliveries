@@ -1,41 +1,46 @@
-# S4-FIN-002 · 签约事件分期算法与尾差处理（交付页）
+# 工单 #2190 · S3-MINI-046 活动报名域数据表：报名、电子票、签到模型与迁移
 
-**交付物**：`schedule.py`（纯函数分期算法 + 幂等事件消费者桩）、`check_no_float.py`（AST 静态检查）、
-10 份样例合同与期望分期黄金文件（`sample_contracts/`）
+SQLAlchemy 2 模型（Mapped 写法）+ Alembic 迁移（含 downgrade）+ 约束/唯一性测试。活动主表 events 由工作台活动管理侧维护，本单以最小桩表提供 FK 根。测试数据全部虚构。
 
-## 验收标准逐条对应
+## 一、验收标准逐条对照（pytest 实跑，16 passed）
 
-| # | 验收标准 | 结果 | 证据 |
-|---|---|---|---|
-| 1 | 12 个月季付 → 租金 4 期、会籍 4 期、押金 1 期，逐分相等 | ✅ `test_12m_quarter_contract` | `evidence/pytest.txt` |
-| 2 | hypothesis 随机 200 份合同（含尾期折算），Σ分期 == 总额 | ✅ `test_hypothesis_200_contracts`（max_examples=200） | `evidence/pytest.txt` |
-| 3 | 同一事件重复投递 3 次只生成 1 个计划 | ✅ `test_idempotent_event_redelivery`（双重防护：source_event_id 唯一 + 同合同 active 唯一） | `evidence/pytest.txt` |
-| 4 | 金额模块无 float | ✅ `check_no_float.py` AST 扫描 schedule.py 违规 0 处；且检查器自身对违规样本正确报警 | `evidence/pytest.txt` |
+| 验收标准 | 交付物 | 验证方式 |
+|---|---|---|
+| 1. upgrade → downgrade → upgrade 往返成功，alembic check 零漂移 | migrations/versions/0001_event_signup_domain.py | tests/test_00_alembic_check.py 进程内 `alembic check`（零漂移）+ test_ac1_roundtrip_columns 断言四表统一字段齐全 |
+| 2. 同一会员对同一活动第二条有效报名拒绝；取消后可再报名 | uq_signup_active_member 部分唯一索引（WHERE status IN (pending_review,confirmed,waitlisted) AND deleted_at IS NULL） | TestAC2PartialUnique 六用例：confirmed 拒绝 / cancelled 释放再报成功 / waitlisted 同样拦截 / rejected 不拦截 / 换人换活动放行 / 软删除释放 |
+| 3. event_checkins 同一 signup_id 二次插入失败 | uq_checkin_signup_id 唯一约束 | TestAC3CheckinUnique：二次签到 IntegrityError；method 非法值（sms）被 CHECK 拒绝 |
+| 4. 三表含 7 统一字段；form_snapshot 不含 phone/email/wechat | CommonMixin + 表单快照样例 | test_ac1_roundtrip_columns 断言 7 字段；test_snapshot_no_contact_keys 断言键集无交集 |
 
-**pytest 汇总：11 passed**。另：10 份样例与 `reference.py`（独立参照算法）逐字段一致 10/10
-（`evidence/samples_run.txt`）。
+## 二、表结构
 
-## 算法要点
+**event_signups**：event_id / member_id / company_id（UUID, 非空）+ status（pending_review/confirmed/waitlisted/rejected/cancelled，CHECK）+ waitlist_seq（≥1 或 NULL）+ form_snapshot(JSON) + review_note / reviewed_by / reviewed_at + cancelled_at / cancel_reason + promoted_at。
+索引：uq_signup_active_member（部分唯一）、ix_signup_event_status_seq (event_id, status, waitlist_seq)。
 
-- 完整周期判据：周期末 <= 合同期末；最后一期恰好覆盖到期末时按周期金额收取，`kind=regular`，不标 `tail`。
-- 整期金额 = 周期金额原值（整数分，不做除法）；尾期（不足一个完整周期）日金额 = 月金额 × 12 ÷ 365，
-  Decimal 计算后 ROUND_HALF_UP **取整到 1 分**（`prorate_tail()`）。
-- 总额由规则推导（n_full × 周期金额 + 尾期折算）；`total_cents` 可省略，显式给出时只允许 ±5 分舍入尾差
-  计入最后一期，超差抛 `FeeTotalMismatch`，不静默吸收。
-- 交叉验证：`reference.py` 用整数 divmod 独立实现同一规则，样例期望值与 hypothesis 期望值均由它生成。
-- 到期日：首期 = 首付款日；后续 = 周期开始日 − advance_days；押金独立 1 行。
-- 多年合同输出 first_year_amount_cents（起始 12 个月内的分期之和）。
-- 幂等：`PlanStore` 以 source_event_id 唯一 + 同合同仅一个 active 计划双重防护；
-  生产替换为 PostgreSQL 唯一索引/部分唯一索引，接口不变。
+**event_tickets**：signup_id（唯一约束 uq_ticket_signup_id）+ ticket_no（varchar(12)，唯一 uq_ticket_ticket_no）+ token_version（默认 1）+ issued_at / revoked_at。
 
-## 运行
+**event_checkins**：event_id + signup_id（唯一 uq_checkin_signup_id）+ ticket_id + method（qr/manual，CHECK ck_checkin_method_enum）+ operator_id + checked_in_at + device_note。索引 ix_checkin_event_id。
+
+**events 桩表**：id + 统一字段 + title。活动管理侧迁移合入后删除桩表与 `crm/models/event.py::EventStub`，event_signups/event_checkins 的 event_id 外键指向不变（对接点）。
+
+## 三、边界用例（tests/test_event_domain.py::TestBoundary）
+
+- ticket_no 唯一冲突 → IntegrityError；ticket_no 长度约束按 SQLite 方言特性以列类型断言（varchar(12)），PG 端 DDL 另行强制。
+- status 非法值（"accepted"）→ CHECK 拒绝；waitlist_seq=0 → CHECK 拒绝。
+- waitlisted → confirmed 转正回填 promoted_at、清 waitlist_seq。
+
+## 四、外键与 SQLite 说明
+
+- conftest 挂 `PRAGMA foreign_keys=ON` 连接事件，FK 强制开启；测试先造 events 桩父行再插报名行。
+- 迁移外键经 batch_alter_table 命名创建（SQLite 反射不保留约束名，env.py include_object 排除 FK 比对，反射断言由 AC 用例显式覆盖）。
+- PG16 专属 DDL 见 `pg_ddl.sql`（JSONB、部分唯一索引、CHECK 同义实现）。
+
+## 五、复现
 
 ```bash
-python -m pytest tests/ -v          # 全部测试（含 hypothesis 200 例）
-python check_no_float.py schedule.py # 无 float 静态检查（违规退出码 1）
-python make_samples.py              # 重新生成 10 份样例与黄金文件
+git clone --branch 2190 https://github.com/luyalun2026/clawhunt-deliveries.git
+cd clawhunt-deliveries
+python -m pytest tests -q            # 见 outputs/run-report.md 实测汇总（16 passed）
+python verify.py                     # 重新生成 outputs/
 ```
 
-对接点：事件来源 S3-SALES（`contract.signed`），当前以样例事件 JSON 驱动（桩）；
-落库层为 PostgreSQL（金额一律 BigInteger 分），README 随仓库维护。
-全部数据虚构，无客户名称，无 float。
+`outputs/verify.json` 由 pytest junit 自动提取（16 passed / 0 failed / all_groups_passed=true），无手写数字。
