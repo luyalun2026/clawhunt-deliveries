@@ -12,7 +12,8 @@
 | 报表导出 xlsx | `export_report_xlsx()`（纯标准库最小 OOXML 写出） |
 
 统一技术约定落实：金额以「分」存整数、全程无浮点金额（回款率用 `Fraction`
-精确表示，输出层才转小数）；无第三方依赖（纯 Python 标准库）；只用虚构测试数据，
+精确表示，输出层才转小数）；离线口径核心无第三方依赖（纯 Python 标准库），
+FastAPI 路由层按统一技术约定使用 FastAPI（见「五·一」）；只用虚构测试数据，
 不出现真实个人/企业信息；依赖的 S3-DASH（驾驶舱）、S2-IAM（身份/数据范围）用
 接口桩预留（见「对接点」），未强行虚构其数据。
 
@@ -37,8 +38,10 @@
 | 3 | 指标接口与报表接口同一期间的数值完全一致 | 两者唯一数据源为 `compute_criteria()`；测试 `test_metrics_equal_report_same_period` 五项指标全等 + `test_group_sums_equal_total`（分组行合计=汇总）+ `test_criteria_is_single_source`（源码级断言） |
 | 4 | 核销 1 笔后再次查询指标，缓存失效且数值更新 | `record_writeoff()` 主动 `invalidate_all()`；测试 `test_writeoff_invalidates_cache_and_updates_metrics`：二次查询命中缓存 → 核销 5000 分 → 未命中（缓存已失效）且实收恰好 +5000 |
 
-全量测试：`python finance_collections.py verify`（unittest 10 例，退出码 0；
-验证记录写入 `outputs/verification-run.txt`）。
+全量测试：`python -m unittest test_finance_collections test_finance_api -v`
+（离线口径 14 例 + FastAPI 路由层 5 例，共 19 例，退出码 0；`test_finance_api`
+在未安装 fastapi/httpx 的环境自动跳过）。验证记录 `python finance_collections.py
+verify` 写入 `outputs/verification-run.txt`。
 
 ## 四、样例数据与手算表（2026-06）
 
@@ -55,11 +58,27 @@
 python finance_collections.py build        # 生成样例数据
 python finance_collections.py run --period 2026-06 --group-by sales_rep --export-xlsx
 python finance_collections.py verify       # 全量测试 + 验证记录，退出码判定
-python -m unittest test_finance_collections -v   # 直接跑测试
+python -m unittest test_finance_collections -v   # 离线口径测试（纯标准库）
+# FastAPI 路由层（统一技术约定后端框架）：
+pip install fastapi uvicorn httpx          # 仅 API 层需要；口径测试无需
+uvicorn finance_api:app --port 8000        # 两个接口见 finance_api.py
+python -m unittest test_finance_api -v     # 路由层测试（TestClient）
 ```
 
 产物：`outputs/report.json`、`outputs/metrics.json`、`outputs/report-2026-06.xlsx`、
 `outputs/verification-run.txt`。
+
+## 五·一、FastAPI 路由层（工单接口对应）
+
+| 工单接口 | 路由 | 实现 |
+| --- | --- | --- |
+| `GET /api/finance/reports/collections?period=YYYY-MM&group_by=month\|sales_rep\|floor\|fee_type` | `finance_api.py → get_collections_report` | 调 `compute_report()`（同口径） |
+| 报表导出 xlsx | `GET /api/finance/reports/collections/export.xlsx` | `export_report_xlsx()` |
+| `GET /api/finance/metrics?keys=&period=` | `finance_api.py → get_metrics` | `compute_metrics_cached()`（缓存 10 分钟 + 核销主动失效），`from_cache` 字段可见 |
+
+身份与数据范围：请求头 `X-Rep-Id` 为 IAM 用户标识（桩映射 rep-01→张顾问、
+rep-02→李顾问），招商顾问只能查本人数据；period/group_by 合法性在入口 422 校验。
+两接口唯一数据源仍是 `compute_criteria()`，禁止各算一套。
 
 ## 六、对接点（README 声明，按统一技术约定用桩先行）
 
@@ -67,7 +86,8 @@ python -m unittest test_finance_collections -v   # 直接跑测试
    Redis 客户端的 `get/setex` 与 `publish(invalidate)`，`compute_metrics_cached`
    与 `record_writeoff` 无需改动。
 2. **S2-IAM 数据范围**：`compute_report/metrics` 接受按 `sales_rep` 过滤的入参
-   （CLI `run --group-by sales_rep` 已演示按顾问分组）；真实部署由 IAM 中间件
+   （CLI `run --group-by sales_rep` 已演示按顾问分组）；路由层以 `X-Rep-Id`
+   请求头承接（`_IAM_STUB` 桩映射，见「五·一」），真实部署由 IAM 中间件
    注入 `current_rep` 后在入口过滤，口径函数不动。
 3. **S3-DASH 驾驶舱**：`outputs/metrics.json` 的 JSON 结构即驾驶舱取数契约。
 4. **持久化**：样例数据为 JSON 文件；生产按统一约定迁 PostgreSQL 16 +
