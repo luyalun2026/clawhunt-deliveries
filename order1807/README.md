@@ -7,7 +7,6 @@
 源码与全部证据已公开托管：**https://github.com/luyalun2026/clawhunt-deliveries/tree/main/order1807**
 
 - 在该目录页可直接浏览/下载任意文件（含 28 张截图与断网录屏）
-- 提交：`909cd430f1b33ddf637c4e14bac3584a8b0d02d0`
 - 说明：若所在网络无法访问 `raw.githubusercontent.com`，请使用上面的 GitHub 网页目录链接，不要用 raw 直链。
 
 ## 一键启动（干净机器）
