@@ -1,0 +1,308 @@
+ Image repo-backend Building 
+ Image repo-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 249B done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 364B done
+#3 DONE 0.0s
+
+#4 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.1s
+
+#5 [backend internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [backend 1/5] FROM docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+#6 resolve docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 0.0s done
+#6 DONE 0.1s
+
+#7 [backend internal] load build context
+#7 transferring context: 8.12kB done
+#7 DONE 0.0s
+
+#8 [backend 2/5] WORKDIR /app
+#8 DONE 0.1s
+
+#9 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#9 ...
+
+#10 [backend 3/5] COPY requirements.txt .
+#10 DONE 0.0s
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 ...
+
+#9 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#9 DONE 2.3s
+
+#12 [frontend internal] load .dockerignore
+#12 transferring context: 126B 0.1s done
+#12 DONE 0.1s
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 ...
+
+#13 [frontend internal] load build context
+#13 transferring context: 95.33kB 0.2s done
+#13 DONE 0.3s
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.1s done
+#14 sha256:b010ad9adf5f04721b3d939e2f79006fb3dd308516cd46b158ea4a160e6b619b 0B / 443B 0.3s
+#14 sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 0B / 1.26MB 0.2s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 0B / 56.41MB 0.2s
+#14 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0B / 3.87MB 0.2s
+#14 sha256:b010ad9adf5f04721b3d939e2f79006fb3dd308516cd46b158ea4a160e6b619b 443B / 443B 0.7s done
+#14 sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 1.05MB / 1.26MB 4.7s
+#14 sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 1.26MB / 1.26MB 5.0s
+#14 sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 1.26MB / 1.26MB 5.0s done
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 0B / 56.41MB 5.3s
+#14 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0B / 3.87MB 5.3s
+#14 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 1.05MB / 3.87MB 5.7s
+#14 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 2.10MB / 3.87MB 8.3s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 2.10MB / 56.41MB 10.4s
+#14 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.15MB / 3.87MB 10.4s
+#14 ...
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 3.138 Collecting fastapi<1,>=0.115 (from -r requirements.txt (line 1))
+#11 3.843   Downloading fastapi-0.168.3-py3-none-any.whl.metadata (27 kB)
+#11 4.411 Collecting uvicorn<1,>=0.30 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 4.532   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#11 5.194 Collecting httpx<1,>=0.27 (from -r requirements.txt (line 3))
+#11 5.434   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#11 7.647 Collecting pytest<10,>=8 (from -r requirements.txt (line 4))
+#11 7.757   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#11 8.786 Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 8.892   Downloading starlette-1.11.2-py3-none-any.whl.metadata (6.8 kB)
+#11 9.328 Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 9.441   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#11 ...
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 11.6s done
+#14 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1
+#14 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.1s done
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 4.19MB / 56.41MB 15.5s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 7.34MB / 56.41MB 19.2s
+#14 ...
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 15.23 Collecting pydantic>=2.9.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 15.33   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#11 19.49 Collecting typing-extensions>=4.13.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 19.60   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#11 20.14 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 20.24   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#11 20.50 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 21.01   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#11 21.54 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 21.67   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+#11 22.47 Collecting click>=7.0 (from uvicorn<1,>=0.30->uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 22.58   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#11 23.07 Collecting h11>=0.8 (from uvicorn<1,>=0.30->uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 23.18   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#11 24.06 Collecting certifi (from httpx<1,>=0.27->-r requirements.txt (line 3))
+#11 24.30   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#11 24.92 Collecting httpcore==1.* (from httpx<1,>=0.27->-r requirements.txt (line 3))
+#11 ...
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 10.49MB / 56.41MB 23.4s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 13.63MB / 56.41MB 26.1s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 16.78MB / 56.41MB 28.4s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 19.92MB / 56.41MB 30.5s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 23.07MB / 56.41MB 33.0s
+#14 ...
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 25.54   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#11 26.43 Collecting idna (from httpx<1,>=0.27->-r requirements.txt (line 3))
+#11 26.54   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#11 26.87 Collecting iniconfig>=2 (from pytest<10,>=8->-r requirements.txt (line 4))
+#11 27.21   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#11 28.04 Collecting packaging>=24 (from pytest<10,>=8->-r requirements.txt (line 4))
+#11 28.31   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#11 28.65 Collecting pluggy<2,>=1.6 (from pytest<10,>=8->-r requirements.txt (line 4))
+#11 28.76   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#11 29.84 Collecting pygments>=2.15 (from pytest<10,>=8->-r requirements.txt (line 4))
+#11 29.96   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#11 31.93 Collecting httptools>=0.8.0 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 32.05   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#11 33.05 Collecting python-dotenv>=0.13 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 33.18   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#11 ...
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 26.21MB / 56.41MB 34.8s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 29.36MB / 56.41MB 36.9s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 32.51MB / 56.41MB 38.6s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 35.65MB / 56.41MB 40.5s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 38.80MB / 56.41MB 42.3s
+#14 ...
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 35.93 Collecting pyyaml>=5.1 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 36.05   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#11 38.88 Collecting uvloop>=0.15.1 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 38.99   Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#11 44.48 Collecting watchfiles>=0.20 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 44.59   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#11 ...
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 41.94MB / 56.41MB 44.4s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 45.09MB / 56.41MB 46.1s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 48.23MB / 56.41MB 47.9s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 51.38MB / 56.41MB 49.4s
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 54.53MB / 56.41MB 50.7s
+#14 ...
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 53.65 Collecting websockets>=13.0 (from uvicorn[standard]<1,>=0.30->-r requirements.txt (line 2))
+#11 53.76   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#11 54.12 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 54.36   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#11 ...
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 56.41MB / 56.41MB 51.5s done
+#14 extracting sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 1.9s done
+#14 DONE 53.6s
+
+#14 [frontend 1/7] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#14 extracting sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 0.1s done
+#14 extracting sha256:b010ad9adf5f04721b3d939e2f79006fb3dd308516cd46b158ea4a160e6b619b 0.0s done
+#14 DONE 53.6s
+
+#15 [frontend 2/7] WORKDIR /app
+#15 DONE 0.1s
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 ...
+
+#16 [frontend 3/7] COPY package.json package-lock.json* ./
+#16 DONE 0.0s
+
+#17 [frontend 4/7] RUN npm ci --registry=https://registry.npmmirror.com || npm install --registry=https://registry.npmmirror.com
+#17 11.27 
+#17 11.27 added 72 packages in 11s
+#17 11.27 
+#17 11.27 9 packages are looking for funding
+#17 11.27   run `npm fund` for details
+#17 11.27 npm notice
+#17 11.27 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#17 11.27 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#17 11.27 npm notice To update run: npm install -g npm@12.2.3
+#17 11.27 npm notice
+#17 DONE 11.4s
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 ...
+
+#18 [frontend 5/7] COPY index.html vite.config.ts tsconfig.json playwright.config.ts ./
+#18 DONE 0.1s
+
+#19 [frontend 6/7] COPY src ./src
+#19 DONE 0.0s
+
+#20 [frontend 7/7] COPY tests ./tests
+#20 DONE 0.0s
+
+#21 [frontend] exporting to image
+#21 exporting layers
+#21 exporting layers 5.2s done
+#21 exporting manifest sha256:83d166207d1ac4195bc17d6b08a9c9390d92a6c3b6e6cb4b289dd6d30d3e76a5 done
+#21 exporting config sha256:5cb4de3981482ed68e0cb03d5f7d3fbeabd74b3edd17c3ec35a7cac6c2336b0b done
+#21 exporting attestation manifest sha256:795eaa6c9c1ca6756b92c8b0695b413cf811be88151be237cdfa01b2737e6c40 0.0s done
+#21 exporting manifest list sha256:36e74c40599b0dea86c90199fbd9ac366e893cf4343ce0cdcf2b7090f7af3cfb done
+#21 naming to docker.io/library/repo-frontend:latest done
+#21 unpacking to docker.io/library/repo-frontend:latest
+#21 unpacking to docker.io/library/repo-frontend:latest 1.6s done
+#21 DONE 6.9s
+
+#22 [frontend] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#11 [backend 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#11 108.9 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi<1,>=0.115->-r requirements.txt (line 1))
+#11 109.3   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#11 110.0 Downloading fastapi-0.168.3-py3-none-any.whl (165 kB)
+#11 113.3 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#11 117.9 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#11 119.6 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#11 122.3 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#11 134.5 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#11 134.9 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#11 138.2 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#11 140.9 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#11 141.8 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#11 159.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 45.9 kB/s eta 0:00:00
+#11 159.9 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#11 163.0 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#11 163.1 Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+#11 165.9 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#11 169.8 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#11 170.9 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#11 182.0 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#11 245.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 35.3 kB/s eta 0:00:00
+#11 245.9 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#11 280.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 36.2 kB/s eta 0:00:00
+#11 280.8 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#11 281.1 Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+#11 306.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 30.5 kB/s eta 0:00:00
+#11 306.9 Downloading starlette-1.11.2-py3-none-any.whl (81 kB)
+#11 310.5 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#11 311.3 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#11 311.5 Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#11 446.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 33.1 kB/s eta 0:00:00
+#11 447.0 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#11 461.9 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#11 466.5 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#11 469.9 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#11 470.5 Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, pygments, pluggy, packaging, iniconfig, idna, httptools, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic-core, opentelemetry-api, httpcore, anyio, watchfiles, starlette, pydantic, httpx, fastapi
+#11 473.9 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.168.3 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 opentelemetry-api-1.46.2 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 python-dotenv-1.2.4 pyyaml-6.0.5 starlette-1.11.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.58.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+#11 473.9 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 474.7 
+#11 474.7 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#11 474.7 [notice] To update, run: pip install --upgrade pip
+#11 DONE 475.0s
+
+#23 [backend 5/5] COPY app ./app
+#23 DONE 0.0s
+
+#24 [backend] exporting to image
+#24 exporting layers
+#24 exporting layers 3.4s done
+#24 exporting manifest sha256:8ecee397f4a613861ffdfa88111698f2174764e928ea50d161ce78a96183f291 done
+#24 exporting config sha256:10fc633b468d4eb0416db6335adb8daed91f3058630db4aa56ed2ff42e751b72 done
+#24 exporting attestation manifest sha256:e978141fe51d5e5dde90a1a97118b838410695316aa9d7496e461e585c6fa05b 0.0s done
+#24 exporting manifest list sha256:27f0c56db1b867cb0e616916446bd15215a906d8a033001942d91812c8be58b3 done
+#24 naming to docker.io/library/repo-backend:latest done
+#24 unpacking to docker.io/library/repo-backend:latest
+#24 unpacking to docker.io/library/repo-backend:latest 1.1s done
+#24 DONE 4.5s
+
+#25 [backend] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image repo-backend Built 
+ Image repo-frontend Built 
+ Network repo_default Creating 
+ Network repo_default Created 
+ Container order1807-backend Creating 
+ Container order1807-backend Created 
+ Container order1807-frontend Creating 
+ Container order1807-frontend Created 
+ Container order1807-backend Starting 
+ Container order1807-backend Started 
+ Container order1807-backend Waiting 
+ Container order1807-backend Healthy 
+ Container order1807-frontend Starting 
+ Container order1807-frontend Started 

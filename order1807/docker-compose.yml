@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    container_name: order1807-backend
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: order1807-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - API_TARGET=http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy

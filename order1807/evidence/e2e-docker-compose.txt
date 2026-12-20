@@ -1,0 +1,18 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [chromium] › tests\flow.spec.ts:30:1 › AC2-1 入口渠道透传
+[2/14] [chromium] › tests\flow.spec.ts:36:1 › AC3-1 未勾选同意无法开始
+[3/14] [chromium] › tests\flow.spec.ts:43:1 › AC3-2 不同意出口可用
+[4/14] [chromium] › tests\flow.spec.ts:49:1 › AC3-3 同意版本与时间按契约上送
+[5/14] [chromium] › tests\flow.spec.ts:58:1 › AC2-2 七项报名提交并显示脱敏令牌
+[6/14] [chromium] › tests\flow.spec.ts:69:1 › AC2-3 政策问答带出处
+[7/14] [chromium] › tests\flow.spec.ts:77:1 › AC2-4 站点含距离、在招人数与可约时段
+[8/14] [chromium] › tests\flow.spec.ts:84:1 › AC2-5 预约结果码与改约/取消入口
+[9/14] [chromium] › tests\flow.spec.ts:91:1 › AC4 AI 身份标识每屏可见
+[10/14] [chromium] › tests\flow.spec.ts:116:1 › AC5-1 个人信息自助四项可用
+[11/14] [chromium] › tests\flow.spec.ts:130:1 › AC5-2 撤回授权后本地缓存与会话双清
+[12/14] [chromium] › tests\flow.spec.ts:138:1 › AC8 主流程一条命令全绿（综合断言）
+[13/14] [chromium] › tests\visual.spec.ts:20:1 › AC6 四组配置 × 七屏截图（28 张）
+[14/14] [chromium] › tests\visual.spec.ts:53:3 › AC7 断网恢复 › 断网 10 秒后恢复，会话与进度不丢失
+  14 passed (38.9s)
